@@ -44,7 +44,7 @@ const { messages, sendMessage, status } = useChat()
 />
 ```
 
-The status changes to `streaming` with the first text the server sends. `app/api/chat/route.ts` writes nothing until Claude's first word, so the character keeps thinking for as long as Claude does.
+The status changes to `streaming` with the first piece the server sends. `app/api/chat/route.ts` writes nothing until Claude's first word, so the character keeps thinking for as long as Claude does. (With `streamText` instead, pass `sendReasoning: false` to `toUIMessageStreamResponse()`, or the reasoning will count as that first piece.)
 
 On top of that, the page calls `avatar.current?.react('alert')` when a request fails. The same handle has `celebrate`, `greet` and the rest (see the [main README](../../README.md#controlling-it-from-your-code)).
 

@@ -5,3 +5,4 @@ demo/
 *.tgz
 .DS_Store
 *.tsbuildinfo
+docs/media/*.mp4

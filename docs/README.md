@@ -79,7 +79,7 @@ const { messages, sendMessage, status } = useChat()
 <Avatar character="green" working={status === 'submitted'} speaking={status === 'streaming'} />
 ```
 
-`submitted` dura hasta que llega la primera palabra, así el personaje piensa mientras piensa el modelo; `streaming` dura mientras llega la respuesta. Con cualquier otro chat es igual: `working` mientras esperas el primer token y `speaking` mientras llegan.
+`submitted` dura hasta que el servidor envía el primer trozo de la respuesta, así el personaje piensa mientras trabaja el modelo; `streaming` dura mientras llega la respuesta. Si tu ruta usa `streamText`, pasa `sendReasoning: false` a `toUIMessageStreamResponse()`: si no, el razonamiento del modelo cuenta como primer trozo y el personaje empieza a hablar mientras el modelo todavía piensa. Con cualquier otro chat es igual: `working` mientras esperas el primer token y `speaking` mientras llegan.
 
 [`examples/ai-chat`](../examples/ai-chat) es un chat completo con Claude en Next.js hecho así. Sin credenciales funciona en modo demo.
 
