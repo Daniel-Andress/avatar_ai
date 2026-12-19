@@ -125,7 +125,7 @@ export function HeroScene() {
     place(cursorAt(0))
     // Give every engine a moment to start and settle before the first frame.
     const ready = setTimeout(() => {
-      publishScene({ ready: true, duration: DURATION, start })
+      publishScene({ ready: true, width: HERO.width, height: HERO.height, duration: DURATION, start })
       if (!RECORDING) start()
     }, 800)
 

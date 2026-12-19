@@ -4,6 +4,9 @@
  */
 export interface SceneControl {
   ready: boolean
+  /** Size of the capture, in CSS pixels. */
+  width: number
+  height: number
   /** Length of one run, in milliseconds (0 for a still image). */
   duration: number
   /** Starts one run and returns the page clock (`Date.now()`) at its first frame. */

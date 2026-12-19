@@ -43,16 +43,20 @@ function fail(message) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-async function openScene(browser, base, name, size) {
+/** Opens a scene and sizes the page to it (each scene says how big it is). */
+async function openScene(browser, base, name) {
   const page = await browser.newPage()
-  await page.setViewport({ ...size, deviceScaleFactor: 1 })
+  await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 })
   await page.goto(`${base}scene.html?record#${name}`, { waitUntil: 'networkidle0' })
   await page.waitForFunction(() => window.__scene?.ready, { timeout: 20000 })
-  return page
+  const size = await page.evaluate(() => ({ width: window.__scene.width, height: window.__scene.height }))
+  await page.setViewport({ ...size, deviceScaleFactor: 1 })
+  await sleep(300)
+  return { page, size }
 }
 
 async function recordSocial(browser, base) {
-  const page = await openScene(browser, base, 'social', { width: 1280, height: 640 })
+  const { page } = await openScene(browser, base, 'social')
   fs.mkdirSync(path.dirname(OUTPUT.social), { recursive: true })
   await page.screenshot({ path: OUTPUT.social, type: 'png' })
   await page.close()
@@ -60,8 +64,7 @@ async function recordSocial(browser, base) {
 }
 
 async function recordHero(browser, base) {
-  const size = { width: 960, height: 300 }
-  const page = await openScene(browser, base, 'hero', size)
+  const { page, size } = await openScene(browser, base, 'hero')
   const duration = await page.evaluate(() => window.__scene.duration)
   const client = await page.createCDPSession()
   const frames = []

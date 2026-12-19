@@ -15,7 +15,7 @@ export function SocialScene() {
   useEffect(() => {
     // Everyone looks towards the headline.
     const look = setTimeout(() => pointAt(320, 300), 300)
-    const ready = setTimeout(() => publishScene({ ready: true, duration: 0, start: () => Date.now() }), 1500)
+    const ready = setTimeout(() => publishScene({ ready: true, width: SOCIAL.width, height: SOCIAL.height, duration: 0, start: () => Date.now() }), 1500)
     return () => {
       clearTimeout(look)
       clearTimeout(ready)
