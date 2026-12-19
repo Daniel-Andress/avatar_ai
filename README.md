@@ -159,7 +159,7 @@ const { messages, sendMessage, status } = useChat()
 
 `submitted` lasts until the server sends the first piece of the answer, so the character thinks while the model works; `streaming` lasts while the answer comes in. If your route uses `streamText`, pass `sendReasoning: false` to `toUIMessageStreamResponse()`: otherwise the model's reasoning counts as the first piece, and the character starts talking while the model is still thinking. Any other chat works the same way: set `working` while you wait for the first token and `speaking` while tokens arrive.
 
-[`examples/ai-chat`](examples/ai-chat) is a complete Next.js chat with Claude built this way. Without credentials it runs in demo mode.
+[`examples/ai-chat`](https://github.com/Daniel-Andress/avatar_ai/tree/main/examples/ai-chat) is a complete Next.js chat with Claude built this way. Without credentials it runs in demo mode.
 
 ## How a character thinks
 
@@ -264,7 +264,7 @@ tests/         Vitest suites
 
 ## License
 
-In two parts (details in [LICENSE](LICENSE)):
+In two parts (details in [LICENSE](https://github.com/Daniel-Andress/avatar_ai/blob/main/LICENSE)):
 
 - **The engine** (`src/core`, `src/react` and the rest of the code) is **MIT**.
 - **The characters** (`src/avatars`) are **free to use in any project, personal or commercial**, and you can change them as you like. What you cannot do is sell or redistribute the characters themselves, alone or as a pack, kit or avatar library.
@@ -279,4 +279,4 @@ Want a mascot of your own? I design new characters in your colors and style, wit
 
 Bugs and ideas: [open an issue](https://github.com/Daniel-Andress/avatar_ai/issues/new/choose).
 
-Pull requests are welcome too. By sending one you accept section 3 of the [LICENSE](LICENSE).
+Pull requests are welcome too. By sending one you accept section 3 of the [LICENSE](https://github.com/Daniel-Andress/avatar_ai/blob/main/LICENSE).

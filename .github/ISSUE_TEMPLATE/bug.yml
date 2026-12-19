@@ -22,4 +22,4 @@ body:
     id: versions
     attributes:
       label: Versions · Versiones
-      placeholder: "avatar-ai 3.0.0-beta.1, React 19, Chrome 140"
+      placeholder: "avatar-ai 3.0.0-beta.2, React 19, Chrome 140"
