@@ -1,0 +1,382 @@
+/* Kilo — 8-bit knight-bot. Colors come from --ag-c-* (see KILO_PALETTE). Inside the SVG, 1px = one sprite pixel. */
+.ag-red {
+  --ag-px: calc(var(--ag-size) / 24);
+}
+
+.ag-red-o { fill: var(--ag-c-outline); }
+.ag-red-n { fill: var(--ag-c-light); }
+.ag-red-m { fill: var(--ag-c-steel); }
+.ag-red-s { fill: var(--ag-c-shade); }
+.ag-red-r { fill: var(--ag-c-tunic); }
+.ag-red-plume-light { fill: color-mix(in srgb, var(--ag-c-tunic) 55%, white); }
+.ag-red-g { fill: var(--ag-c-gold); }
+.ag-red-k { fill: var(--ag-c-visor); }
+.ag-red-b { fill: var(--ag-c-wood); }
+.ag-red-blade { fill: color-mix(in srgb, var(--ag-c-steel) 70%, var(--ag-c-light)); }
+.ag-red-heart { fill: var(--ag-c-heart); }
+.ag-red-heart-empty { fill: var(--ag-c-shade); opacity: 0.55; }
+.ag-red-glow { fill: color-mix(in srgb, var(--ag-c-gold) 55%, white); }
+.ag-red-core { fill: white; }
+.ag-red-eye { fill: var(--ag-c-eye); }
+.ag-red-eye-dim { opacity: 0.45; }
+.ag-red-spark { fill: color-mix(in srgb, var(--ag-c-gold) 30%, white); }
+.ag-red-trail { fill: var(--ag-c-eye); opacity: 0.8; }
+.ag-red-fire-glow { fill: var(--ag-c-gold); opacity: 0.14; }
+.ag-red-shadow { fill: rgba(15, 23, 42, 0.16); }
+.ag-red-z,
+.ag-red-dot { fill: color-mix(in srgb, var(--ag-c-eye) 55%, var(--ag-c-shade)); }
+
+/* ---------- Plume (flutters) and walk ---------- */
+.ag-red-plume-a {
+  animation: ag-retro-frame-a calc(1.4s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red-plume-b {
+  animation: ag-retro-frame-b calc(1.4s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red.ag-gait-walk .ag-red-plume-a,
+.ag-red.ag-act-cheer .ag-red-plume-a { animation-duration: calc(0.34s * var(--ag-duration-scale, 1)); }
+.ag-red.ag-gait-walk .ag-red-plume-b,
+.ag-red.ag-act-cheer .ag-red-plume-b { animation-duration: calc(0.34s * var(--ag-duration-scale, 1)); }
+
+.ag-red-step { visibility: hidden; }
+.ag-red.ag-gait-walk .ag-red-legs { visibility: hidden; }
+
+.ag-red.ag-gait-walk .ag-red-step-a {
+  animation: ag-retro-frame-a calc(340ms * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red.ag-gait-walk .ag-red-step-b {
+  animation: ag-retro-frame-b calc(340ms * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red.ag-gait-walk .ag-red-figure,
+.ag-red.ag-gait-glide .ag-red-figure {
+  animation: ag-red-march calc(340ms * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-red-march {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-1px); }
+}
+
+/* ---------- Sword: swing, ready, salute, victory ---------- */
+.ag-red.ag-act-swing .ag-red-sword-up {
+  animation: ag-red-sword-up calc(0.8s * var(--ag-duration-scale, 1)) steps(1, end) 2 both;
+}
+
+.ag-red.ag-act-swing .ag-red-sword-out {
+  animation: ag-red-sword-out calc(0.8s * var(--ag-duration-scale, 1)) steps(1, end) 2 both;
+}
+
+.ag-red.ag-act-swing .ag-red-trail-px {
+  animation: ag-red-trail calc(0.8s * var(--ag-duration-scale, 1)) steps(1, end) 2 both;
+}
+
+.ag-red.ag-act-hunt .ag-red-sword-up {
+  animation: ag-red-sword-up calc(0.8s * var(--ag-duration-scale, 1)) steps(1, end) calc(0.7s * var(--ag-duration-scale, 1)) both;
+}
+
+.ag-red.ag-act-hunt .ag-red-sword-out {
+  animation: ag-red-sword-out calc(0.8s * var(--ag-duration-scale, 1)) steps(1, end) calc(0.7s * var(--ag-duration-scale, 1)) both;
+}
+
+.ag-red.ag-act-hunt .ag-red-trail-px {
+  animation: ag-red-trail calc(0.8s * var(--ag-duration-scale, 1)) steps(1, end) calc(0.7s * var(--ag-duration-scale, 1)) both;
+}
+
+.ag-red.ag-act-ready .ag-red-sword-up { visibility: hidden; }
+.ag-red.ag-act-salute .ag-red-sword-up { transform: translateY(-3px); }
+.ag-red.ag-act-victory .ag-red-sword-up { transform: translateY(-5px); }
+
+@keyframes ag-red-sword-up {
+  0% { visibility: visible; transform: translateY(0); }
+  15% { visibility: visible; transform: translateY(-1px); }
+  28% { visibility: visible; transform: translateY(-2px); }
+  42% { visibility: hidden; transform: translateY(0); }
+  72%, 100% { visibility: visible; transform: translateY(0); }
+}
+
+@keyframes ag-red-sword-out {
+  0% { visibility: hidden; }
+  42% { visibility: visible; }
+  72%, 100% { visibility: hidden; }
+}
+
+@keyframes ag-red-trail {
+  0% { visibility: hidden; }
+  42% { visibility: visible; }
+  56%, 100% { visibility: hidden; }
+}
+
+/* ---------- Shield: block and brace ---------- */
+.ag-red.ag-act-block .ag-red-shield,
+.ag-red.ag-act-brace .ag-red-shield {
+  transform: translate(5px, -1px);
+}
+
+.ag-red-tink {
+  opacity: 0;
+  animation: ag-red-tink calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) forwards;
+}
+
+@keyframes ag-red-tink {
+  0% { opacity: 1; }
+  20% { opacity: 0; }
+  40% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+
+/* ---------- Hit: the invincibility flicker, and a heart is lost ---------- */
+.ag-red.ag-act-hit .ag-red-figure {
+  animation: ag-retro-flicker calc(0.12s * var(--ag-duration-scale, 1)) steps(1, end) 8;
+}
+
+.ag-red-hp-hit .ag-red-hp-2 {
+  animation: ag-red-lose calc(0.9s * var(--ag-duration-scale, 1)) steps(1, end) forwards;
+}
+
+.ag-red-hp-potion .ag-red-hp-1 {
+  animation: ag-red-fill calc(0.9s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-red-hp-potion .ag-red-hp-2 {
+  animation: ag-red-fill calc(1.5s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+@keyframes ag-red-lose {
+  0% { opacity: 1; }
+  20% { opacity: 0; }
+  40% { opacity: 1; }
+  60% { opacity: 0; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ag-red-fill {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.ag-red-potion {
+  animation: ag-red-sip calc(0.5s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-red-sip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+/* ---------- Treasure: the chest opens and the chip rises ---------- */
+.ag-red-lid {
+  animation: ag-red-lid calc(2.8s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-red-chest-glow {
+  animation: ag-red-open calc(2.8s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-red-chip {
+  animation: ag-red-chip calc(2.8s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-red-glint {
+  opacity: 0;
+  animation: ag-red-glint calc(2.8s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-red-glint-1 { animation-name: ag-red-glint-late; }
+
+@keyframes ag-red-lid {
+  0% { transform: translateY(0); }
+  25%, 100% { transform: translateY(-2px); }
+}
+
+@keyframes ag-red-open {
+  0% { opacity: 0; }
+  25%, 100% { opacity: 1; }
+}
+
+@keyframes ag-red-chip {
+  0% { opacity: 0; transform: translateY(0); }
+  28% { opacity: 1; transform: translateY(-2px); }
+  34% { opacity: 1; transform: translateY(-4px); }
+  40% { opacity: 1; transform: translateY(-6px); }
+  46% { opacity: 1; transform: translateY(-8px); }
+  70% { opacity: 1; transform: translateY(-9px); }
+  80% { opacity: 1; transform: translateY(-8px); }
+  92%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes ag-red-glint {
+  0% { opacity: 0; }
+  48% { opacity: 1; }
+  58% { opacity: 0; }
+  68% { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+
+@keyframes ag-red-glint-late {
+  0% { opacity: 0; }
+  53% { opacity: 1; }
+  63% { opacity: 0; }
+  73% { opacity: 1; }
+  83%, 100% { opacity: 0; }
+}
+
+.ag-red.ag-act-victory .ag-red-glint {
+  animation: ag-retro-flicker calc(0.4s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+/* ---------- Bug hunt ---------- */
+.ag-red-bug {
+  animation: ag-red-bug calc(2.2s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-red-pop {
+  opacity: 0;
+  animation: ag-red-pop calc(2.2s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+@keyframes ag-red-bug {
+  0% { opacity: 1; transform: translateX(1px); }
+  10% { opacity: 1; transform: translateX(0); }
+  20% { opacity: 1; transform: translateX(1px); }
+  30% { opacity: 1; transform: translateX(0); }
+  40% { opacity: 1; transform: translateX(-1px); }
+  48%, 100% { opacity: 0; transform: translateX(-1px); }
+}
+
+@keyframes ag-red-pop {
+  0% { opacity: 0; }
+  48% { opacity: 1; }
+  58% { opacity: 0; }
+  64% { opacity: 1; }
+  72%, 100% { opacity: 0; }
+}
+
+/* ---------- KO: knocked down, dazed, sword dropped, stars circling ---------- */
+.ag-red.ag-act-ko .ag-red-upper { transform: translateY(3px); }
+.ag-red.ag-act-ko .ag-red-legs,
+.ag-red.ag-act-ko .ag-red-step,
+.ag-red.ag-act-ko .ag-red-sword-up { visibility: hidden; }
+
+.ag-red-star {
+  animation: ag-red-orbit calc(1s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red-star-1 { animation-delay: calc(-0.5s * var(--ag-duration-scale, 1)); }
+
+@keyframes ag-red-orbit {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -1px); }
+  50% { transform: translate(6px, 0); }
+  75% { transform: translate(3px, 1px); }
+}
+
+/* ---------- Cheer, alert, think ---------- */
+.ag-red-float {
+  opacity: 0;
+  animation: ag-red-float calc(1.4s * var(--ag-duration-scale, 1)) steps(1, end) forwards;
+}
+
+.ag-red-float-1 { animation-delay: calc(0.2s * var(--ag-duration-scale, 1)); }
+.ag-red-float-2 { animation-delay: calc(0.4s * var(--ag-duration-scale, 1)); }
+
+@keyframes ag-red-float {
+  0% { opacity: 1; transform: translateY(0); }
+  25% { opacity: 1; transform: translateY(-1px); }
+  50% { opacity: 1; transform: translateY(-2px); }
+  75% { opacity: 0.6; transform: translateY(-3px); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.ag-red-bang {
+  animation: ag-red-bang calc(0.9s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+@keyframes ag-red-bang {
+  0% { transform: translateY(2px); }
+  15% { transform: translateY(-1px); }
+  30%, 100% { transform: translateY(0); }
+}
+
+.ag-red-dot {
+  opacity: 0.2;
+  animation: ag-red-dot calc(1.2s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red-dot-1 { animation-delay: calc(0.2s * var(--ag-duration-scale, 1)); }
+.ag-red-dot-2 { animation-delay: calc(0.4s * var(--ag-duration-scale, 1)); }
+
+@keyframes ag-red-dot {
+  0% { opacity: 1; }
+  60%, 100% { opacity: 0.2; }
+}
+
+/* ---------- Working: the visor scans like a beacon ---------- */
+.ag-red-scan {
+  animation: ag-red-scan calc(1.1s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-red-scan {
+  0%, 100% { transform: translateX(0); }
+  12.5% { transform: translateX(2px); }
+  25% { transform: translateX(4px); }
+  37.5% { transform: translateX(6px); }
+  50% { transform: translateX(8px); }
+  62.5% { transform: translateX(6px); }
+  75% { transform: translateX(4px); }
+  87.5% { transform: translateX(2px); }
+}
+
+/* ---------- Talking: the T slot lights up ---------- */
+.ag-red-mouth {
+  animation: ag-retro-flicker calc(0.24s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red-sweat {
+  animation: ag-red-sip calc(0.5s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+/* ---------- Campfire (sleepy) and camping (asleep) ---------- */
+.ag-red-flame-a {
+  animation: ag-retro-frame-a calc(0.5s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red-flame-b {
+  animation: ag-retro-frame-b calc(0.5s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red-fire-glow-px {
+  animation: ag-red-fire calc(1s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-red-fire {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.ag-red.ag-is-asleep .ag-red-upper { transform: translateY(2px); }
+.ag-red.ag-is-asleep .ag-red-legs,
+.ag-red.ag-is-asleep .ag-red-step { visibility: hidden; }
+.ag-red.ag-is-asleep .ag-red-plume-a,
+.ag-red.ag-is-asleep .ag-red-plume-b { animation-duration: calc(3s * var(--ag-duration-scale, 1)); }
+
+.ag-red-zed {
+  opacity: 0;
+  animation: ag-red-zed calc(2.8s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-red-zed-2 { animation-delay: calc(-1.4s * var(--ag-duration-scale, 1)); }
+
+@keyframes ag-red-zed {
+  0% { opacity: 1; transform: translate(0, 0); }
+  25% { opacity: 1; transform: translate(1px, -1px); }
+  50% { opacity: 1; transform: translate(1px, -2px); }
+  75% { opacity: 0.5; transform: translate(2px, -3px); }
+  100% { opacity: 0; transform: translate(2px, -4px); }
+}

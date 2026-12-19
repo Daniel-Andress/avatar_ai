@@ -1,0 +1,285 @@
+/* Sweep — chill lo-fi sweeper. Colors come from --ag-c-* (see SWEEP_PALETTE). */
+.ag-purple {
+  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--ag-c-base) 34%, transparent));
+}
+
+.ag-purple-stop-light { stop-color: var(--ag-c-light); }
+.ag-purple-stop-base { stop-color: var(--ag-c-base); }
+.ag-purple-stop-shade { stop-color: var(--ag-c-shade); }
+
+.ag-purple-ear { fill: var(--ag-c-ears); }
+.ag-purple-ear-inner { fill: var(--ag-c-earInner); }
+.ag-purple-bangs {
+  fill: var(--ag-c-hair);
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.ag-purple-eye-white { fill: var(--ag-c-eye); }
+.ag-purple-pupil { fill: var(--ag-c-hair); }
+
+.ag-purple-line,
+.ag-purple-lid {
+  fill: none;
+  stroke: var(--ag-c-eye);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+}
+
+.ag-purple-line-bold { stroke-width: 1.15; }
+
+.ag-purple-lid {
+  stroke: var(--ag-c-hair);
+  stroke-width: 0.55;
+}
+
+.ag-purple-yawn {
+  fill: var(--ag-c-hair);
+  stroke: var(--ag-c-eye);
+  stroke-width: 0.45;
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: ag-purple-yawn calc(1.7s * var(--ag-duration-scale, 1)) ease-in-out 1 both;
+}
+
+.ag-purple-talk {
+  fill: var(--ag-c-hair);
+  stroke: var(--ag-c-eye);
+  stroke-width: 0.45;
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+  animation: ag-purple-talk calc(0.42s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-purple-shadow {
+  fill: rgba(15, 23, 42, 0.14);
+}
+
+/* Bristles: little feet that brush the floor; they trail behind while gliding. */
+.ag-purple-bristles line {
+  stroke: var(--ag-c-ears);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+}
+
+.ag-purple-bristles {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transition: transform calc(240ms * var(--ag-duration-scale, 1)) ease-out;
+}
+
+.ag-purple.ag-gait-glide .ag-purple-bristles {
+  transform: skewX(calc(var(--ag-facing) * -22deg));
+}
+
+.ag-purple.ag-act-sweep .ag-purple-bristles {
+  animation: ag-purple-scrub calc(0.3s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-purple-dust {
+  fill: color-mix(in srgb, var(--ag-c-light) 70%, #e2e8f0);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-purple-puff calc(0.9s * var(--ag-duration-scale, 1)) ease-out infinite;
+}
+
+.ag-purple-dust-2 { animation-delay: calc(0.3s * var(--ag-duration-scale, 1)); }
+.ag-purple-dust-3 { animation-delay: calc(0.6s * var(--ag-duration-scale, 1)); }
+
+/* ---------- Body ---------- */
+.ag-purple-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-purple-bob calc(3.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transition: transform calc(320ms * var(--ag-duration-scale, 1)) ease-out;
+}
+
+.ag-purple.ag-gait-glide .ag-purple-figure {
+  animation: none;
+  transform: rotate(calc(var(--ag-facing) * 4deg));
+}
+
+.ag-purple-head {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Vibing: head bob to the beat, ears pulse, notes float up. */
+.ag-purple.ag-act-vibe .ag-purple-head {
+  animation: ag-purple-vibe calc(0.62s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-purple.ag-is-drowsy.ag-act-vibe .ag-purple-head {
+  animation-duration: calc(1.1s * var(--ag-duration-scale, 1));
+}
+
+.ag-purple-ears {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.ag-purple.ag-act-vibe .ag-purple-ears {
+  animation: ag-purple-ears calc(0.62s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-purple-note-shape ellipse { fill: var(--ag-c-earInner); }
+.ag-purple-note-shape path {
+  fill: none;
+  stroke: var(--ag-c-earInner);
+  stroke-width: 0.4;
+  stroke-linecap: round;
+}
+
+.ag-purple-note {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-purple-note calc(2.2s * var(--ag-duration-scale, 1)) ease-out infinite;
+}
+
+.ag-purple-note-2 { animation-delay: calc(0.75s * var(--ag-duration-scale, 1)); }
+.ag-purple-note-3 { animation-delay: calc(1.45s * var(--ag-duration-scale, 1)); }
+
+.ag-purple.ag-is-asleep .ag-purple-note {
+  animation-duration: calc(3.6s * var(--ag-duration-scale, 1));
+}
+
+/* Yawn: head tilts back. */
+.ag-purple.ag-act-yawn .ag-purple-head {
+  animation: ag-purple-stretch calc(1.7s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+/* Gust: the bangs flutter. */
+.ag-purple.ag-act-breeze .ag-purple-bangs {
+  animation: ag-purple-flutter calc(0.18s * var(--ag-duration-scale, 1)) ease-in-out 6 alternate;
+}
+
+/* Drowsy and asleep: head droops, slow breathing. */
+.ag-purple.ag-is-drowsy .ag-purple-figure {
+  animation: ag-purple-bob calc(5.2s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-purple.ag-is-drowsy .ag-purple-head,
+.ag-purple.ag-is-asleep .ag-purple-head {
+  transform: translateY(0.7px) rotate(-3deg);
+  transition: transform calc(600ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-purple.ag-is-asleep .ag-purple-figure {
+  animation: ag-purple-sleep calc(3.8s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-purple-z { stroke: var(--ag-c-base); }
+
+/* Done sweeping: sparkling clean floor. */
+.ag-purple-sparkle {
+  fill: var(--ag-c-sparkle);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-purple-twinkle calc(0.55s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-purple-sparkle-2 { animation-delay: calc(0.25s * var(--ag-duration-scale, 1)); }
+
+.ag-purple-glint {
+  fill: #fff;
+  animation: ag-purple-glint calc(0.9s * var(--ag-duration-scale, 1)) ease-out 1 both;
+}
+
+/* ---------- Working: sweeps in place ---------- */
+.ag-purple-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-light) 55%, transparent);
+  stroke-width: 0.65;
+  stroke-dasharray: 5 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-purple-spin calc(2.8s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+.ag-purple.ag-is-working .ag-purple-figure {
+  animation: ag-purple-cruise calc(1.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+@keyframes ag-purple-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.7px); }
+}
+
+@keyframes ag-purple-sleep {
+  0%, 100% { transform: translateY(0.3px) scale(1, 1); }
+  50% { transform: translateY(0.5px) scale(1.02, 0.97); }
+}
+
+@keyframes ag-purple-vibe {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(0.7px) rotate(-4deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(0.7px) rotate(4deg); }
+}
+
+@keyframes ag-purple-ears {
+  0%, 50%, 100% { transform: scale(1); }
+  25%, 75% { transform: scale(1.08, 0.94); }
+}
+
+@keyframes ag-purple-note {
+  0% { opacity: 0; transform: translate(0, 0.8px) rotate(-8deg) scale(0.7); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(1.6px, -5.5px) rotate(10deg) scale(1.05); }
+}
+
+@keyframes ag-purple-stretch {
+  0%, 100% { transform: translateY(0) rotate(0deg) scaleY(1); }
+  40% { transform: translateY(-0.6px) rotate(-5deg) scaleY(1.06); }
+  70% { transform: translateY(-0.4px) rotate(-4deg) scaleY(1.04); }
+}
+
+@keyframes ag-purple-yawn {
+  0% { transform: scale(0.3, 0.2); }
+  35%, 70% { transform: scale(1, 1); }
+  100% { transform: scale(0.4, 0.25); }
+}
+
+@keyframes ag-purple-talk {
+  0%, 100% { transform: scale(0.8, 0.35); }
+  30% { transform: scale(1, 1); }
+  55% { transform: scale(0.9, 0.55); }
+  80% { transform: scale(1, 0.85); }
+}
+
+@keyframes ag-purple-flutter {
+  from { transform: skewX(-10deg); }
+  to { transform: skewX(10deg); }
+}
+
+@keyframes ag-purple-scrub {
+  from { transform: translateX(-0.9px) skewX(14deg) scaleY(0.92); }
+  to { transform: translateX(0.9px) skewX(-14deg) scaleY(1.1); }
+}
+
+@keyframes ag-purple-puff {
+  0% { opacity: 0.85; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(1.5) translateY(-1.4px); }
+}
+
+@keyframes ag-purple-twinkle {
+  from { opacity: 0.3; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes ag-purple-glint {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ag-purple-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ag-purple-cruise {
+  0%, 100% { transform: translateX(-1px); }
+  50% { transform: translateX(1px); }
+}

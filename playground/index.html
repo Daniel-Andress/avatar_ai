@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Personajes SVG con vida para asistentes de IA: personalidad, estados de ánimo, hábitos y reacciones." />
+    <title>Avatar AI — Playground</title>
+    <script>
+      try {
+        var saved = localStorage.getItem('avatar-ai-theme')
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        document.documentElement.lang = localStorage.getItem('avatar-ai-lang') === 'en' ? 'en' : 'es'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

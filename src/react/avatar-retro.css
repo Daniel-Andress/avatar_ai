@@ -1,0 +1,135 @@
+/*
+ * Retro (pixel-art) characters. Add `ag-retro` to the shell and set `--ag-px` to the on-screen size
+ * of one sprite pixel. Motions move in whole sprite pixels and hold each pose (steps), like an old
+ * console: no squash, no rotation, no easing.
+ */
+.ag-retro {
+  --ag-px: calc(var(--ag-size) / 32);
+}
+
+.ag-px {
+  shape-rendering: crispEdges;
+}
+
+.ag-retro .ag-eyes,
+.ag-retro .ag-eye {
+  transition: none;
+}
+
+/* Two-frame cycles: show `ag-frame-a` and `ag-frame-b` alternately (pair them with a duration). */
+@keyframes ag-retro-frame-a {
+  0% { visibility: visible; }
+  50% { visibility: hidden; }
+}
+
+@keyframes ag-retro-frame-b {
+  0% { visibility: hidden; }
+  50% { visibility: visible; }
+}
+
+/* Blinking on and off, like a hit or a cursor. */
+@keyframes ag-retro-flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ---------- One-shot motions, in sprite pixels ---------- */
+.ag-retro .ag-avatar-body.ag-motion-boing {
+  animation: ag-retro-boing calc(620ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+.ag-retro .ag-avatar-body.ag-motion-jump {
+  animation: ag-retro-jump calc(760ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+.ag-retro .ag-avatar-body.ag-motion-shake {
+  animation: ag-retro-shake calc(640ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+.ag-retro .ag-avatar-body.ag-motion-glide {
+  animation: ag-retro-glide calc(1100ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+.ag-retro .ag-avatar-body.ag-motion-wobble {
+  animation: ag-retro-wobble calc(900ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+.ag-retro .ag-avatar-body.ag-motion-float {
+  animation: ag-retro-float calc(1400ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+.ag-retro .ag-avatar-body.ag-motion-nod {
+  animation: ag-retro-nod calc(700ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+.ag-retro .ag-avatar-body.ag-motion-pop {
+  animation: ag-retro-pop calc(760ms * var(--ag-duration-scale, 1)) steps(1, end);
+}
+
+@keyframes ag-retro-boing {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(calc(var(--ag-px) * -2)); }
+  40% { transform: translateY(0); }
+  60% { transform: translateY(calc(var(--ag-px) * -1)); }
+  80% { transform: translateY(0); }
+}
+
+@keyframes ag-retro-jump {
+  0%, 100% { transform: translateY(0); }
+  12% { transform: translateY(calc(var(--ag-px) * -2)); }
+  24% { transform: translateY(calc(var(--ag-px) * -4)); }
+  38% { transform: translateY(calc(var(--ag-px) * -5)); }
+  52% { transform: translateY(calc(var(--ag-px) * -4)); }
+  64% { transform: translateY(calc(var(--ag-px) * -2)); }
+  76% { transform: translateY(0); }
+  88% { transform: translateY(calc(var(--ag-px) * -1)); }
+}
+
+@keyframes ag-retro-shake {
+  0%, 100% { transform: translateX(0); }
+  12% { transform: translateX(calc(var(--ag-px) * -1)); }
+  25% { transform: translateX(var(--ag-px)); }
+  37% { transform: translateX(calc(var(--ag-px) * -1)); }
+  50% { transform: translateX(var(--ag-px)); }
+  62% { transform: translateX(calc(var(--ag-px) * -1)); }
+  75% { transform: translateX(var(--ag-px)); }
+  88% { transform: translateX(0); }
+}
+
+@keyframes ag-retro-glide {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(calc(var(--ag-px) * -1)); }
+  40% { transform: translateX(calc(var(--ag-px) * -2)); }
+  60% { transform: translateX(var(--ag-px)); }
+  80% { transform: translateX(calc(var(--ag-px) * 2)); }
+}
+
+@keyframes ag-retro-wobble {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(calc(var(--ag-px) * -1)); }
+  50% { transform: translateX(var(--ag-px)); }
+  75% { transform: translateX(calc(var(--ag-px) * -1)); }
+}
+
+@keyframes ag-retro-float {
+  0%, 100% { transform: translateY(0); }
+  15% { transform: translateY(calc(var(--ag-px) * -1)); }
+  30% { transform: translateY(calc(var(--ag-px) * -2)); }
+  60% { transform: translateY(calc(var(--ag-px) * -3)); }
+  80% { transform: translateY(calc(var(--ag-px) * -1)); }
+}
+
+@keyframes ag-retro-nod {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(var(--ag-px)); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(var(--ag-px)); }
+}
+
+@keyframes ag-retro-pop {
+  0%, 100% { transform: translateY(0); filter: none; }
+  15% { transform: translateY(calc(var(--ag-px) * -3)); filter: brightness(1.35); }
+  35% { transform: translateY(calc(var(--ag-px) * -1)); filter: none; }
+  55% { transform: translateY(calc(var(--ag-px) * -2)); filter: brightness(1.35); }
+  75% { transform: translateY(0); filter: none; }
+}

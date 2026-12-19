@@ -1,0 +1,78 @@
+{
+  "name": "avatar-ai",
+  "version": "3.0.0-beta.1",
+  "description": "Living SVG characters for AI assistants and chat UIs, each with its own personality, moods, habits and reactions.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://daniel-andress.github.io/avatar_ai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Daniel-Andress/avatar_ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Daniel-Andress/avatar_ai/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
+    "./avatars/*": {
+      "types": "./dist/avatars/*_avatar/index.d.ts",
+      "default": "./dist/avatars/*_avatar/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "react",
+    "avatar",
+    "ai-assistant",
+    "chatbot",
+    "svg",
+    "animation",
+    "character",
+    "personality",
+    "typescript"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build:lib": "node scripts/build-lib.mjs",
+    "build:demo": "vite build",
+    "build:site": "vite build --mode site",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run test",
+    "prepublishOnly": "npm run check && npm run build:lib"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,270 @@
+/* Orbita — ringed planet. Colors come from --ag-c-* (see ORBITA_PALETTE). */
+.ag-indigo {
+  --ag-moon: 28deg;
+  filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--ag-c-base) 36%, transparent));
+}
+
+.ag-indigo-stop-light { stop-color: var(--ag-c-light); }
+.ag-indigo-stop-base { stop-color: var(--ag-c-base); }
+.ag-indigo-stop-shade { stop-color: var(--ag-c-shade); }
+
+.ag-indigo-eye { fill: var(--ag-c-eye); }
+
+.ag-indigo-eye-line {
+  fill: none;
+  stroke: var(--ag-c-eye);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.ag-indigo-gloss { fill: rgba(255, 255, 255, 0.22); }
+
+.ag-indigo-cheek {
+  fill: var(--ag-c-blush);
+  opacity: 0;
+  transition: opacity calc(300ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-indigo.ag-act-twirl .ag-indigo-cheek { opacity: 0.6; }
+
+.ag-indigo-shadow {
+  fill: rgba(15, 23, 42, 0.1);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-indigo-shadow calc(4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-indigo-z { stroke: var(--ag-c-ring); }
+
+/* ---------- Planet, ring and moon ---------- */
+.ag-indigo-system,
+.ag-indigo-ring,
+.ag-indigo-figure,
+.ag-indigo-orbit,
+.ag-indigo-orbit-counter {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ag-indigo-system {
+  animation: ag-indigo-float calc(4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transition: transform calc(800ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-indigo-ring {
+  transition: transform calc(420ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-indigo-ring-back,
+.ag-indigo-ring-front {
+  fill: none;
+  stroke: var(--ag-c-ring);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.ag-indigo-ring-back {
+  stroke-width: 1.15;
+  opacity: 0.55;
+}
+
+/* The moon glides along the ring towards whatever caught Orbita's eye. */
+.ag-indigo-orbit,
+.ag-indigo-orbit-counter {
+  transition: transform calc(950ms * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.15, 0.5, 1);
+}
+
+.ag-indigo-moon {
+  fill: var(--ag-c-moon);
+  stroke: color-mix(in srgb, var(--ag-c-shade) 35%, transparent);
+  stroke-width: 0.25;
+}
+
+/* Signature: the moon swings around twice. */
+.ag-indigo.ag-act-orbit .ag-indigo-orbit {
+  animation: ag-indigo-orbit calc(1.6s * var(--ag-duration-scale, 1)) cubic-bezier(0.45, 0, 0.55, 1) 1;
+}
+
+.ag-indigo.ag-act-orbit .ag-indigo-orbit-counter {
+  animation: ag-indigo-orbit-counter calc(1.6s * var(--ag-duration-scale, 1)) cubic-bezier(0.45, 0, 0.55, 1) 1;
+}
+
+.ag-indigo.ag-act-orbit .ag-indigo-ring,
+.ag-indigo.ag-is-working .ag-indigo-ring {
+  animation: ag-indigo-tilt calc(1.5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* Working: the moon keeps circling while it thinks. */
+.ag-indigo.ag-is-working .ag-indigo-orbit {
+  animation: ag-indigo-orbit-loop calc(2.4s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+.ag-indigo.ag-is-working .ag-indigo-orbit-counter {
+  animation: ag-indigo-orbit-counter-loop calc(2.4s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+/* Spins like a top: wobbling planet, spinning ring, racing moon. */
+.ag-indigo.ag-act-spin .ag-indigo-system {
+  animation: ag-indigo-top calc(2.4s * var(--ag-duration-scale, 1)) ease-out 1;
+}
+
+.ag-indigo.ag-act-spin .ag-indigo-ring {
+  animation: ag-indigo-ring-spin calc(0.8s * var(--ag-duration-scale, 1)) cubic-bezier(0.3, 0, 0.7, 1) 3;
+}
+
+.ag-indigo.ag-act-spin .ag-indigo-orbit {
+  animation: ag-indigo-orbit calc(1.2s * var(--ag-duration-scale, 1)) linear 2;
+}
+
+.ag-indigo.ag-act-spin .ag-indigo-orbit-counter {
+  animation: ag-indigo-orbit-counter calc(1.2s * var(--ag-duration-scale, 1)) linear 2;
+}
+
+/* Petted: blushes and the moon twirls round once. */
+.ag-indigo.ag-act-twirl .ag-indigo-orbit {
+  animation: ag-indigo-orbit-once calc(1.4s * var(--ag-duration-scale, 1)) cubic-bezier(0.45, 0, 0.55, 1) 1;
+}
+
+.ag-indigo.ag-act-twirl .ag-indigo-orbit-counter {
+  animation: ag-indigo-orbit-counter-once calc(1.4s * var(--ag-duration-scale, 1)) cubic-bezier(0.45, 0, 0.55, 1) 1;
+}
+
+.ag-indigo.ag-act-twirl .ag-indigo-figure {
+  animation: ag-indigo-squish calc(0.7s * var(--ag-duration-scale, 1)) ease-in-out 2;
+}
+
+/* Stargazing: leans back while the stars come out. */
+.ag-indigo.ag-act-stargaze .ag-indigo-system {
+  animation: none;
+  transform: translateY(-0.6px) rotate(-5deg);
+}
+
+.ag-indigo-star {
+  fill: var(--ag-c-star);
+  stroke: #ca8a04;
+  stroke-width: 0.15;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-indigo-twinkle calc(1.2s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-indigo-star-2 { animation-delay: calc(0.4s * var(--ag-duration-scale, 1)); }
+.ag-indigo-star-3 { animation-delay: calc(0.8s * var(--ag-duration-scale, 1)); }
+
+.ag-indigo-meteor {
+  fill: none;
+  stroke: var(--ag-c-star);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+  stroke-dasharray: 0.35 1;
+  stroke-dashoffset: 0.35;
+  opacity: 0;
+  animation: ag-indigo-meteor calc(0.9s * var(--ag-duration-scale, 1)) ease-in calc(1.4s * var(--ag-duration-scale, 1)) 1 both;
+}
+
+.ag-indigo.ag-is-speaking .ag-indigo-figure {
+  animation: ag-indigo-talk calc(0.5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-indigo.ag-is-drowsy .ag-indigo-system {
+  animation: ag-indigo-drowse calc(5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-indigo.ag-is-asleep .ag-indigo-system {
+  animation: ag-indigo-sleep calc(5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+@keyframes ag-indigo-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.9px); }
+}
+
+@keyframes ag-indigo-shadow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.9); }
+}
+
+@keyframes ag-indigo-tilt {
+  0%, 100% { transform: rotate(-18deg) scale(1); }
+  50% { transform: rotate(14deg) scale(1.06); }
+}
+
+@keyframes ag-indigo-orbit {
+  from { transform: rotate(var(--ag-moon)); }
+  to { transform: rotate(calc(var(--ag-moon) + 720deg)); }
+}
+
+@keyframes ag-indigo-orbit-counter {
+  from { transform: rotate(calc(var(--ag-moon) * -1)); }
+  to { transform: rotate(calc(var(--ag-moon) * -1 - 720deg)); }
+}
+
+@keyframes ag-indigo-orbit-once {
+  from { transform: rotate(var(--ag-moon)); }
+  to { transform: rotate(calc(var(--ag-moon) + 360deg)); }
+}
+
+@keyframes ag-indigo-orbit-counter-once {
+  from { transform: rotate(calc(var(--ag-moon) * -1)); }
+  to { transform: rotate(calc(var(--ag-moon) * -1 - 360deg)); }
+}
+
+@keyframes ag-indigo-orbit-loop {
+  from { transform: rotate(var(--ag-moon)); }
+  to { transform: rotate(calc(var(--ag-moon) + 360deg)); }
+}
+
+@keyframes ag-indigo-orbit-counter-loop {
+  from { transform: rotate(calc(var(--ag-moon) * -1)); }
+  to { transform: rotate(calc(var(--ag-moon) * -1 - 360deg)); }
+}
+
+@keyframes ag-indigo-top {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(16deg); }
+  22% { transform: rotate(-14deg); }
+  34% { transform: rotate(11deg); }
+  46% { transform: rotate(-8deg); }
+  58% { transform: rotate(6deg); }
+  70% { transform: rotate(-4deg); }
+  84% { transform: rotate(2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ag-indigo-ring-spin {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(342deg); }
+}
+
+@keyframes ag-indigo-squish {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06, 0.95); }
+}
+
+@keyframes ag-indigo-twinkle {
+  from { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
+  to { opacity: 1; transform: scale(1.1) rotate(45deg); }
+}
+
+@keyframes ag-indigo-meteor {
+  0% { opacity: 0; stroke-dashoffset: 0.35; }
+  15% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: -1; }
+}
+
+@keyframes ag-indigo-talk {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04, 0.96); }
+}
+
+@keyframes ag-indigo-drowse {
+  0%, 100% { transform: translateY(0.6px) rotate(5deg); }
+  50% { transform: translateY(0.9px) rotate(7deg); }
+}
+
+@keyframes ag-indigo-sleep {
+  0%, 100% { transform: translateY(1px) rotate(11deg) scale(1); }
+  50% { transform: translateY(1.2px) rotate(12deg) scale(1.02, 0.98); }
+}

@@ -1,0 +1,231 @@
+/* Lima — bouncy citrus orb. Colors come from --ag-c-* (see LIMA_PALETTE). */
+.ag-green {
+  filter: drop-shadow(0 2px 5px color-mix(in srgb, var(--ag-c-base) 38%, transparent));
+}
+
+.ag-green-stop-light { stop-color: var(--ag-c-light); }
+.ag-green-stop-base { stop-color: var(--ag-c-base); }
+.ag-green-stop-shade { stop-color: var(--ag-c-shade); }
+
+.ag-green-eye-ball { fill: var(--ag-c-eye); }
+
+.ag-green-eye-arc,
+.ag-green-spiral {
+  fill: none;
+  stroke: var(--ag-c-eye);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}
+
+.ag-green-spiral {
+  stroke-width: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-green-spin calc(0.7s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+.ag-green-gloss {
+  fill: rgba(255, 255, 255, 0.34);
+  pointer-events: none;
+}
+
+.ag-green-blush {
+  fill: var(--ag-c-blush);
+  opacity: 0;
+  transition: opacity calc(260ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-green.ag-act-blush .ag-green-blush { opacity: 0.6; }
+
+.ag-green-shadow {
+  fill: rgba(15, 23, 42, 0.16);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform calc(300ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-green-bug { fill: var(--ag-c-bug); }
+
+.ag-green-wing {
+  fill: rgba(255, 255, 255, 0.85);
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: ag-green-flap calc(70ms * var(--ag-duration-scale, 1)) linear infinite alternate;
+}
+
+.ag-green-wing-r { transform-origin: 0% 100%; }
+
+.ag-green-z { stroke: var(--ag-c-base); }
+
+.ag-green-star {
+  fill: #fde047;
+  stroke: #ca8a04;
+  stroke-width: 0.22;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-green-twinkle calc(0.6s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-green-star-2 { animation-delay: calc(0.3s * var(--ag-duration-scale, 1)); }
+
+/* ---------- Body layers: lean (towards the cursor) > figure (squash & stretch) ---------- */
+.ag-green-lean {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform calc(260ms * var(--ag-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ag-green-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-green-breathe calc(3.6s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transition: transform calc(500ms * var(--ag-duration-scale, 1)) ease;
+}
+
+/* Bounce in place, and hop while travelling: the shadow stays on the floor and shrinks. */
+.ag-green.ag-act-bounce .ag-green-figure,
+.ag-green.ag-gait-hop .ag-green-figure {
+  animation: ag-green-hop calc(440ms * var(--ag-duration-scale, 1)) cubic-bezier(0.3, 0, 0.7, 1) 3;
+}
+
+.ag-green.ag-gait-hop .ag-green-figure,
+.ag-green.ag-gait-hop .ag-green-shadow {
+  animation-duration: calc(380ms * var(--ag-duration-scale, 1));
+  animation-iteration-count: infinite;
+}
+
+.ag-green.ag-act-bounce .ag-green-shadow {
+  animation: ag-green-shadow calc(440ms * var(--ag-duration-scale, 1)) cubic-bezier(0.3, 0, 0.7, 1) 3;
+}
+
+.ag-green.ag-gait-hop .ag-green-shadow {
+  animation-name: ag-green-shadow;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.7, 1);
+}
+
+/* Drowsy: sits down, squashed and heavy; sighs now and then. */
+.ag-green.ag-is-drowsy .ag-green-figure {
+  animation: ag-green-breathe calc(5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transform: translateY(0.6px) scale(1.05, 0.92);
+}
+
+.ag-green.ag-act-sigh .ag-green-figure {
+  animation: ag-green-sigh calc(2.4s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+/* Asleep: slow, deep breathing. */
+.ag-green.ag-is-asleep .ag-green-figure {
+  animation: ag-green-sleep calc(3.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-green.ag-is-asleep .ag-green-shadow { transform: scale(1.08, 1); }
+
+/* Dizzy: wobbly, spiral eyes. */
+.ag-green.ag-act-dizzy .ag-green-figure {
+  animation: ag-green-dizzy calc(0.9s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* Petted: happy little shiver. */
+.ag-green.ag-act-blush .ag-green-figure {
+  animation: ag-green-shiver calc(0.22s * var(--ag-duration-scale, 1)) ease-in-out 5;
+}
+
+/* Talking (mouthless): rhythmic squash. */
+.ag-green.ag-is-speaking .ag-green-figure {
+  animation: ag-green-talk calc(0.34s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+/* ---------- Working ---------- */
+.ag-green-orbit-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-light) 45%, transparent);
+  stroke-width: 0.65;
+  stroke-dasharray: 2 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-green-ring calc(2.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* The group holds an invisible circle centered on 0,0 so its fill-box center is the orb center. */
+.ag-green-orbit-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-green-spin calc(1.6s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+.ag-green-spark { fill: var(--ag-c-light); }
+.ag-green-spark-2 { fill: var(--ag-c-base); }
+.ag-green-spark-3 { fill: #fff; }
+
+.ag-green.ag-is-working .ag-green-figure {
+  animation: ag-green-think calc(1.2s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+@keyframes ag-green-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035, 1.015); }
+}
+
+@keyframes ag-green-hop {
+  0%, 100% { transform: translateY(0) scale(1.08, 0.9); }
+  18% { transform: translateY(-1px) scale(0.95, 1.06); }
+  50% { transform: translateY(-4.2px) scale(0.97, 1.04); }
+  82% { transform: translateY(-0.6px) scale(1, 1); }
+}
+
+@keyframes ag-green-shadow {
+  0%, 100% { transform: scale(1.05, 1); opacity: 1; }
+  50% { transform: scale(0.62, 0.8); opacity: 0.55; }
+}
+
+@keyframes ag-green-sigh {
+  0%, 100% { transform: translateY(0.6px) scale(1.05, 0.92); }
+  35% { transform: translateY(-0.4px) scale(0.98, 1.04); }
+  60% { transform: translateY(1px) scale(1.09, 0.88); }
+}
+
+@keyframes ag-green-sleep {
+  0%, 100% { transform: translateY(0.8px) scale(1.07, 0.9); }
+  50% { transform: translateY(0.4px) scale(1.1, 0.87); }
+}
+
+@keyframes ag-green-dizzy {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  25% { transform: rotate(-9deg) translateX(-0.6px); }
+  75% { transform: rotate(9deg) translateX(0.6px); }
+}
+
+@keyframes ag-green-shiver {
+  0%, 100% { transform: scale(1.02, 0.98) rotate(0deg); }
+  50% { transform: scale(0.98, 1.02) rotate(2deg); }
+}
+
+@keyframes ag-green-talk {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.04, 0.95); }
+}
+
+@keyframes ag-green-think {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.04, 0.97) translateY(0.5px); }
+}
+
+@keyframes ag-green-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.25); }
+}
+
+@keyframes ag-green-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ag-green-ring {
+  0%, 100% { transform: scale(0.94); opacity: 0.55; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+@keyframes ag-green-twinkle {
+  from { transform: scale(0.6) rotate(0deg); opacity: 0.6; }
+  to { transform: scale(1.15) rotate(45deg); opacity: 1; }
+}

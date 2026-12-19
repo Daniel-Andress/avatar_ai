@@ -1,0 +1,305 @@
+/* Blossom — sweet, shy sakura spirit. Colors come from --ag-c-* (see BLOSSOM_PALETTE). */
+.ag-pink {
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--ag-c-base) 34%, transparent));
+}
+
+.ag-pink-stop-light { stop-color: var(--ag-c-light); }
+.ag-pink-stop-base { stop-color: var(--ag-c-base); }
+.ag-pink-stop-shade { stop-color: var(--ag-c-shade); }
+
+.ag-pink-bun { fill: var(--ag-c-hair); }
+.ag-pink-bun-shine { fill: var(--ag-c-light); opacity: 0.55; }
+.ag-pink-bangs { fill: var(--ag-c-bangs); }
+
+.ag-pink-shadow {
+  fill: rgba(15, 23, 42, 0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ag-pink-iris { fill: var(--ag-c-eye); }
+.ag-pink-sparkle { fill: #fff; }
+.ag-pink-sparkle-2 { fill: var(--ag-c-light); }
+
+.ag-pink-lash {
+  fill: none;
+  stroke: var(--ag-c-eye);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+}
+
+.ag-pink-arc {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.ag-pink-brow {
+  stroke: var(--ag-c-bangs);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+}
+
+.ag-pink-heart-eye { fill: var(--ag-c-heart); stroke: #fff; stroke-width: 0.3; }
+
+.ag-pink-smile {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.95;
+  stroke-linecap: round;
+}
+
+.ag-pink-mouth-open {
+  fill: var(--ag-c-eye);
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+}
+
+.ag-pink-talk {
+  animation: ag-pink-talk calc(0.36s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-pink-z { stroke: var(--ag-c-shade); }
+
+/* ---------- Cheeks ---------- */
+.ag-pink-cheek {
+  fill: color-mix(in srgb, var(--ag-c-blush) 35%, transparent);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill calc(220ms * var(--ag-duration-scale, 1)) ease, transform calc(220ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-pink-blush .ag-pink-cheek { fill: color-mix(in srgb, var(--ag-c-blush) 70%, transparent); }
+
+.ag-pink.ag-act-shy .ag-pink-cheek {
+  fill: color-mix(in srgb, var(--ag-c-blush) 85%, transparent);
+  transform: scale(1.18);
+}
+
+.ag-pink.ag-act-pout .ag-pink-cheek { transform: scale(1.3, 1.45); }
+
+.ag-pink-blush-lines {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-blush) 80%, var(--ag-c-eye));
+  stroke-width: 0.32;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity calc(200ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-pink.ag-act-shy .ag-pink-blush-lines,
+.ag-pink.ag-act-hearts .ag-pink-blush-lines { opacity: 1; }
+
+/* ---------- Figure ---------- */
+.ag-pink-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-pink-sway calc(3.8s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transition: transform calc(380ms * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+.ag-pink.ag-is-working .ag-pink-figure {
+  animation: ag-pink-dream calc(1.5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* Shy: shrinks a little and turns away (facing points away from the cursor). */
+.ag-pink.ag-act-shy .ag-pink-figure {
+  animation: none;
+  transform: rotate(calc(var(--ag-facing) * 9deg)) scale(0.93, 0.96) translateY(0.4px);
+}
+
+.ag-pink.ag-act-giggle .ag-pink-figure {
+  animation: ag-pink-giggle calc(0.22s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-pink.ag-act-hum .ag-pink-figure {
+  animation: ag-pink-hum calc(1.1s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-pink.ag-act-dance .ag-pink-figure {
+  animation: ag-pink-dance calc(1.6s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+.ag-pink.ag-act-hearts .ag-pink-figure {
+  animation: ag-pink-swoon calc(1.6s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+.ag-pink.ag-act-pout .ag-pink-figure {
+  animation: none;
+  transform: rotate(calc(var(--ag-facing) * 6deg)) scale(1.03, 0.97);
+}
+
+.ag-pink.ag-act-daydream .ag-pink-figure {
+  animation: ag-pink-daydream calc(2.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-pink.ag-is-speaking .ag-pink-figure {
+  animation: ag-pink-talk-body calc(0.45s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-pink.ag-is-drowsy .ag-pink-figure {
+  animation: ag-pink-nod calc(4.6s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-pink.ag-is-asleep .ag-pink-figure {
+  animation: ag-pink-sleep calc(4.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* ---------- Bun flower ---------- */
+.ag-pink-flower {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform calc(600ms * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+.ag-pink-flower-petal { fill: var(--ag-c-petal); stroke: color-mix(in srgb, var(--ag-c-base) 60%, transparent); stroke-width: 0.2; }
+.ag-pink-flower-heart { fill: #fde68a; }
+
+.ag-pink.ag-act-bloom .ag-pink-flower,
+.ag-pink.ag-act-blossom .ag-pink-flower {
+  animation: ag-pink-bloom calc(1.6s * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.5, 0.5, 1) 1 both;
+}
+
+.ag-pink.ag-is-drowsy .ag-pink-flower { transform: scale(0.8) rotate(-20deg); }
+.ag-pink.ag-is-asleep .ag-pink-flower { transform: scale(0.55) rotate(-40deg); }
+
+/* ---------- Effects ---------- */
+.ag-pink-petal {
+  fill: var(--ag-c-petal);
+  opacity: 0;
+  animation: ag-pink-petal-fall calc(1.75s * var(--ag-duration-scale, 1)) ease-in both;
+}
+
+.ag-pink-petal-1 { fill: color-mix(in srgb, var(--ag-c-petal) 60%, var(--ag-c-blush)); }
+.ag-pink-petal-2 { fill: var(--ag-c-light); }
+
+.ag-pink-heart {
+  fill: var(--ag-c-heart);
+  stroke: #fff;
+  stroke-width: 0.25;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-pink-heart-rise calc(1.4s * var(--ag-duration-scale, 1)) ease-out both;
+}
+
+.ag-pink-heart-float {
+  animation: ag-pink-heart-float calc(2.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-pink-note {
+  opacity: 0;
+  animation: ag-pink-note calc(1.8s * var(--ag-duration-scale, 1)) ease-out infinite both;
+}
+
+.ag-pink-note-head { fill: var(--ag-c-shade); }
+
+.ag-pink-note-stem {
+  fill: none;
+  stroke: var(--ag-c-shade);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+}
+
+.ag-pink-halo {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-base) 42%, transparent);
+  stroke-width: 0.65;
+  stroke-dasharray: 2 2.5;
+  transform-origin: 0 0;
+  animation: ag-pink-spin calc(3.2s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+@keyframes ag-pink-sway {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(1deg) translateY(-0.6px); }
+}
+
+@keyframes ag-pink-dream {
+  0%, 100% { transform: scale(1) rotate(-1.5deg); }
+  50% { transform: scale(1.03, 0.98) rotate(1.5deg); }
+}
+
+@keyframes ag-pink-giggle {
+  from { transform: translateY(0) rotate(-1.5deg) scale(1.02, 0.98); }
+  to { transform: translateY(-0.6px) rotate(1.5deg) scale(0.99, 1.02); }
+}
+
+@keyframes ag-pink-hum {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg) translateY(-0.4px); }
+}
+
+@keyframes ag-pink-dance {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg) translateY(-1px); }
+  45% { transform: rotate(10deg) translateY(-1.4px); }
+  70% { transform: rotate(-6deg) translateY(-0.4px); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ag-pink-swoon {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.06, 0.95) rotate(-4deg); }
+  60% { transform: scale(0.98, 1.03) rotate(3deg); }
+}
+
+@keyframes ag-pink-daydream {
+  0%, 100% { transform: rotate(-3deg) translateY(-0.3px); }
+  50% { transform: rotate(3deg) translateY(-0.8px); }
+}
+
+@keyframes ag-pink-talk-body {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg) translateY(-0.3px); }
+}
+
+@keyframes ag-pink-talk {
+  from { transform: scale(1, 0.5); }
+  to { transform: scale(1, 1.15); }
+}
+
+@keyframes ag-pink-nod {
+  0%, 60%, 100% { transform: rotate(-2deg) translateY(0.3px); }
+  75% { transform: rotate(-5deg) translateY(0.8px); }
+}
+
+@keyframes ag-pink-sleep {
+  0%, 100% { transform: rotate(-6deg) translateY(0.8px) scale(1.01, 0.97); }
+  50% { transform: rotate(-6deg) translateY(1px) scale(1.02, 0.95); }
+}
+
+@keyframes ag-pink-bloom {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.5) rotate(50deg); }
+  100% { transform: scale(1.15) rotate(72deg); }
+}
+
+@keyframes ag-pink-petal-fall {
+  0% { transform: translate(0, -12px) rotate(0deg) scale(0.7); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { transform: translate(2.5px, 16px) rotate(170deg) scale(1); opacity: 0; }
+}
+
+@keyframes ag-pink-heart-rise {
+  0% { transform: translateY(2px) scale(0.3); opacity: 0; }
+  25% { transform: translateY(0) scale(1.1); opacity: 1; }
+  100% { transform: translateY(-5px) scale(0.9); opacity: 0; }
+}
+
+@keyframes ag-pink-heart-float {
+  0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.85; }
+  50% { transform: translateY(-1.2px) scale(1.05); opacity: 1; }
+}
+
+@keyframes ag-pink-note {
+  0% { transform: translate(0, 1px) rotate(-8deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(1.2px, -4px) rotate(8deg); opacity: 0; }
+}
+
+@keyframes ag-pink-spin {
+  to { transform: rotate(360deg); }
+}

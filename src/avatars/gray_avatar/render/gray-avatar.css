@@ -1,0 +1,418 @@
+/* Buro — overworked office bot. Colors come from --ag-c-* (see BURO_PALETTE). */
+.ag-gray {
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--ag-c-shade) 36%, transparent));
+}
+
+.ag-gray-stop-light { stop-color: var(--ag-c-light); }
+.ag-gray-stop-base { stop-color: var(--ag-c-base); }
+.ag-gray-stop-shade { stop-color: var(--ag-c-shade); }
+
+.ag-gray-hair { fill: var(--ag-c-hair); }
+.ag-gray-screen-bg { fill: var(--ag-c-screen); }
+.ag-gray-lid { fill: var(--ag-c-screen); }
+
+.ag-gray-crt {
+  fill: var(--ag-c-crt);
+  transition: fill calc(250ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-gray-crt-line {
+  fill: none;
+  stroke: var(--ag-c-crt);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke calc(250ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-gray-thin { stroke-width: 0.9; }
+.ag-gray-lid-line { stroke-width: 0.7; }
+
+/* Annoyed: the CRT goes red. */
+.ag-gray.ag-act-steam .ag-gray-crt,
+.ag-gray.ag-act-glare .ag-gray-crt { fill: #f87171; }
+
+.ag-gray.ag-act-steam .ag-gray-crt-line,
+.ag-gray.ag-act-glare .ag-gray-crt-line { stroke: #f87171; }
+
+.ag-gray-talk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-gray-talk calc(0.3s * var(--ag-duration-scale, 1)) steps(2, end) infinite alternate;
+}
+
+.ag-gray-blush { fill: #fb7185; opacity: 0.85; }
+
+.ag-gray-shadow {
+  fill: rgba(15, 23, 42, 0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ag-gray-z { stroke: var(--ag-c-shade); }
+
+/* ---------- Figure ---------- */
+.ag-gray-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-gray-breathe calc(4.5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transition: transform calc(500ms * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+.ag-gray.ag-is-working .ag-gray-figure {
+  animation: ag-gray-work calc(1.3s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-gray.ag-act-sigh .ag-gray-figure {
+  animation: ag-gray-sigh calc(1.6s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+.ag-gray.ag-act-watch .ag-gray-figure {
+  animation: none;
+  transform: rotate(-4deg);
+}
+
+.ag-gray.ag-act-coffee .ag-gray-figure {
+  animation: ag-gray-sip calc(2.6s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+.ag-gray.ag-act-stamp .ag-gray-figure {
+  animation: ag-gray-stamp-nod calc(1s * var(--ag-duration-scale, 1)) ease-in-out 2;
+}
+
+.ag-gray.ag-act-steam .ag-gray-figure {
+  animation: ag-gray-fume calc(0.14s * var(--ag-duration-scale, 1)) linear 10;
+}
+
+.ag-gray.ag-act-glare .ag-gray-figure {
+  animation: none;
+  transform: scale(1.02, 0.98);
+}
+
+.ag-gray.ag-act-jolt .ag-gray-figure {
+  animation: ag-gray-jolt calc(0.6s * var(--ag-duration-scale, 1)) cubic-bezier(0.3, 1.6, 0.5, 1) 1;
+}
+
+.ag-gray.ag-is-speaking .ag-gray-figure {
+  animation: ag-gray-talk-body calc(0.5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-gray.ag-is-drowsy .ag-gray-figure {
+  animation: ag-gray-nod-off calc(5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-gray.ag-is-drowsy .ag-gray-screen { opacity: 0.75; }
+
+/* Asleep at the desk: head slumped forward, screen dimmed. */
+.ag-gray.ag-is-asleep .ag-gray-figure {
+  animation: ag-gray-snooze calc(4.6s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-gray.ag-is-asleep .ag-gray-screen { opacity: 0.45; }
+
+.ag-gray.ag-act-snore .ag-gray-figure {
+  animation: ag-gray-snore calc(2.2s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-gray-desk {
+  animation: ag-gray-fade-in calc(0.6s * var(--ag-duration-scale, 1)) ease-out both;
+}
+
+.ag-gray-wood { fill: var(--ag-c-wood); }
+.ag-gray-wood-dark { fill: color-mix(in srgb, var(--ag-c-wood) 70%, black); }
+
+/* ---------- Antenna & tie ---------- */
+.ag-gray-antenna {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform calc(500ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-gray-antenna-stem {
+  stroke: var(--ag-c-shade);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.ag-gray-antenna-tip {
+  fill: var(--ag-c-crt);
+  transition: fill calc(250ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-gray.ag-is-working .ag-gray-antenna-tip { fill: var(--ag-c-busy); }
+.ag-gray.ag-act-steam .ag-gray-antenna-tip { fill: #f87171; }
+.ag-gray.ag-is-asleep .ag-gray-antenna { transform: rotate(-35deg); }
+.ag-gray.ag-is-asleep .ag-gray-antenna-tip { fill: color-mix(in srgb, var(--ag-c-crt) 40%, var(--ag-c-shade)); }
+
+.ag-gray-tie {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  transform: rotate(9deg);
+  transition: transform calc(400ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-gray-tie-fill { fill: var(--ag-c-tie); }
+.ag-gray-knot { fill: var(--ag-c-knot); }
+
+/* Straightens its tie… which slides back crooked. */
+.ag-gray.ag-act-tie .ag-gray-tie {
+  animation: ag-gray-tie calc(1.4s * var(--ag-duration-scale, 1)) ease-in-out 1 both;
+}
+
+.ag-gray.ag-act-jolt .ag-gray-tie,
+.ag-gray.ag-act-flattered .ag-gray-tie {
+  animation: ag-gray-tie-flap calc(0.5s * var(--ag-duration-scale, 1)) ease-in-out 2;
+}
+
+/* ---------- Props ---------- */
+.ag-gray-paper { fill: #f8fafc; stroke: #94a3b8; stroke-width: 0.35; }
+.ag-gray-ink { stroke: #64748b; stroke-width: 0.45; }
+.ag-gray-leather { fill: #92400e; }
+.ag-gray-handle { fill: none; stroke: #78350f; stroke-width: 0.7; }
+.ag-gray-clasp { fill: #fbbf24; }
+
+.ag-gray-briefcase {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-gray-pop calc(0.55s * var(--ag-duration-scale, 1)) cubic-bezier(0.22, 1.5, 0.36, 1) both;
+}
+
+.ag-gray-file {
+  opacity: 0;
+  animation: ag-gray-fly-file calc(1.6s * var(--ag-duration-scale, 1)) ease-out both;
+}
+
+.ag-gray-file-2 { animation-delay: calc(0.24s * var(--ag-duration-scale, 1)); }
+
+.ag-gray-watch {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-gray-pop calc(0.45s * var(--ag-duration-scale, 1)) cubic-bezier(0.22, 1.5, 0.36, 1) both;
+}
+
+.ag-gray-strap { fill: var(--ag-c-shade); }
+.ag-gray-watch-face { fill: #f8fafc; stroke: var(--ag-c-busy); stroke-width: 0.45; }
+
+.ag-gray-hand {
+  stroke: var(--ag-c-screen);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+}
+
+.ag-gray-watch-hand {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-gray-tick calc(2.4s * var(--ag-duration-scale, 1)) steps(12, end) 1 both;
+}
+
+.ag-gray-mug {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-gray-mug calc(2.6s * var(--ag-duration-scale, 1)) ease-in-out 1 both;
+}
+
+.ag-gray-mug-body { fill: #f8fafc; stroke: #94a3b8; stroke-width: 0.3; }
+.ag-gray-mug-handle { fill: none; stroke: #94a3b8; stroke-width: 0.5; stroke-linecap: round; }
+
+.ag-gray-steam-line {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: ag-gray-steam-line calc(1.2s * var(--ag-duration-scale, 1)) ease-out infinite;
+}
+
+.ag-gray-steam-line-2 { animation-delay: calc(0.5s * var(--ag-duration-scale, 1)); }
+
+.ag-gray-slide-in {
+  animation: ag-gray-fade-in calc(0.3s * var(--ag-duration-scale, 1)) ease-out both;
+}
+
+.ag-gray-stamp {
+  animation: ag-gray-stamp calc(1s * var(--ag-duration-scale, 1)) cubic-bezier(0.5, 0, 0.5, 1) 2 both;
+}
+
+.ag-gray-stamp-base { fill: var(--ag-c-knot); }
+.ag-gray-stamp-stem { fill: #78350f; }
+.ag-gray-stamp-knob { fill: #92400e; }
+
+.ag-gray-stamp-mark {
+  fill: none;
+  stroke: var(--ag-c-tie);
+  stroke-width: 0.4;
+  opacity: 0;
+  animation: ag-gray-mark calc(2s * var(--ag-duration-scale, 1)) steps(1, end) 1 both;
+}
+
+.ag-gray-cloud {
+  fill: color-mix(in srgb, var(--ag-c-light) 75%, white);
+  stroke: var(--ag-c-base);
+  stroke-width: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ag-gray-breath {
+  opacity: 0;
+  animation: ag-gray-breath calc(1.4s * var(--ag-duration-scale, 1)) ease-out 1 both;
+  animation-delay: calc(0.4s * var(--ag-duration-scale, 1));
+}
+
+.ag-gray-puff {
+  opacity: 0;
+  animation: ag-gray-puff calc(0.7s * var(--ag-duration-scale, 1)) ease-out 2 both;
+}
+
+.ag-gray-puff-2 { animation-delay: calc(0.18s * var(--ag-duration-scale, 1)); }
+
+.ag-gray-tick-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-crt) 45%, transparent);
+  stroke-width: 0.7;
+  stroke-dasharray: 1.5 2.5;
+  transform-origin: 0 0;
+  animation: ag-gray-spin calc(3.2s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+@keyframes ag-gray-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(0.55px) scaleY(0.985); }
+}
+
+@keyframes ag-gray-work {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.5deg); }
+  75% { transform: rotate(1.5deg); }
+}
+
+@keyframes ag-gray-sigh {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.02, 1.04) translateY(-0.4px); }
+  70% { transform: scale(1.03, 0.93) translateY(0.5px); }
+}
+
+@keyframes ag-gray-sip {
+  0%, 100% { transform: rotate(0deg); }
+  30%, 65% { transform: rotate(6deg) translateY(-0.3px); }
+}
+
+@keyframes ag-gray-stamp-nod {
+  0%, 30%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(4deg) translateY(0.5px); }
+  60% { transform: rotate(1deg); }
+}
+
+@keyframes ag-gray-fume {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.4px) scale(1.01); }
+}
+
+@keyframes ag-gray-jolt {
+  0% { transform: rotate(-10deg) translateY(1.4px); }
+  35% { transform: scale(0.94, 1.1) translateY(-1.4px); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ag-gray-talk-body {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.25px); }
+}
+
+@keyframes ag-gray-talk {
+  from { transform: scaleY(0.4); }
+  to { transform: scaleY(1.1); }
+}
+
+@keyframes ag-gray-nod-off {
+  0%, 55%, 100% { transform: translateY(0.3px) rotate(0deg); }
+  70% { transform: translateY(0.8px) rotate(-6deg); }
+  78% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes ag-gray-snooze {
+  0%, 100% { transform: rotate(-10deg) translateY(1.4px) scale(1, 0.98); }
+  50% { transform: rotate(-10deg) translateY(1.6px) scale(1.01, 0.96); }
+}
+
+@keyframes ag-gray-snore {
+  0%, 100% { transform: rotate(-10deg) translateY(1.4px) scale(1, 0.98); }
+  40% { transform: rotate(-8deg) translateY(1px) scale(1.03, 1.01); }
+  60% { transform: rotate(-11deg) translateY(1.7px) scale(0.99, 0.95); }
+}
+
+@keyframes ag-gray-tie {
+  0% { transform: rotate(9deg); }
+  25% { transform: rotate(-4deg); }
+  45%, 70% { transform: rotate(0deg); }
+  100% { transform: rotate(9deg); }
+}
+
+@keyframes ag-gray-tie-flap {
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(-18deg) scaleY(0.9); }
+}
+
+@keyframes ag-gray-pop {
+  0% { transform: translateY(4px) scale(0.4); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes ag-gray-fly-file {
+  0% { transform: translate(0, 2px) rotate(-8deg); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(2px, -9px) rotate(14deg); opacity: 0; }
+}
+
+@keyframes ag-gray-tick {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ag-gray-mug {
+  0% { transform: translateY(3px) scale(0.5); opacity: 0; }
+  15% { transform: translateY(0) scale(1); opacity: 1; }
+  35%, 60% { transform: translate(-1.2px, -1.5px) rotate(-25deg); }
+  80% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes ag-gray-steam-line {
+  0% { transform: translateY(0.5px); opacity: 0; }
+  40% { opacity: 0.9; }
+  100% { transform: translateY(-1.5px); opacity: 0; }
+}
+
+@keyframes ag-gray-stamp {
+  0% { transform: translateY(-2.5px); }
+  45% { transform: translateY(-2.5px); }
+  55% { transform: translateY(1.9px) scaleY(0.92); }
+  70% { transform: translateY(1.9px); }
+  100% { transform: translateY(-2.5px); }
+}
+
+@keyframes ag-gray-mark {
+  0%, 27% { opacity: 0; }
+  28%, 100% { opacity: 1; }
+}
+
+@keyframes ag-gray-breath {
+  0% { transform: translate(-1px, 0) scale(0.4); opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { transform: translate(3px, -1.5px) scale(1.1); opacity: 0; }
+}
+
+@keyframes ag-gray-puff {
+  0% { transform: translateY(1px) scale(0.3); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-3px) scale(1.25); opacity: 0; }
+}
+
+@keyframes ag-gray-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ag-gray-spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,283 @@
+/* Spark — dramatic spiky triangle. Colors come from --ag-c-* (see SPARK_PALETTE). */
+.ag-orange {
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--ag-c-base) 36%, transparent));
+}
+
+.ag-orange-stop-light { stop-color: var(--ag-c-light); }
+.ag-orange-stop-base { stop-color: var(--ag-c-base); }
+.ag-orange-stop-shade { stop-color: var(--ag-c-shade); }
+
+.ag-orange-hair-fill { fill: var(--ag-c-hair); }
+
+.ag-orange-hair-shine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-light) 55%, white);
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+.ag-orange-brow {
+  stroke: var(--ag-c-brow);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.ag-orange-eye { fill: var(--ag-c-eye); }
+.ag-orange-pupil { fill: var(--ag-c-pupil); }
+
+.ag-orange-eye-line {
+  fill: none;
+  stroke: var(--ag-c-eye);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.ag-orange-mouth {
+  fill: none;
+  stroke: var(--ag-c-eye);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+  opacity: 0.92;
+}
+
+.ag-orange-mouth-bold { stroke-width: 1; opacity: 1; }
+
+.ag-orange-mouth-open {
+  fill: var(--ag-c-brow);
+  stroke: var(--ag-c-eye);
+  stroke-width: 0.6;
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+}
+
+.ag-orange-talk {
+  animation: ag-orange-talk calc(0.34s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-orange-shadow {
+  fill: rgba(15, 23, 42, 0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform calc(400ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-orange-z { stroke: var(--ag-c-shade); }
+
+.ag-orange-shape {
+  transition: d calc(420ms * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ---------- Figure ---------- */
+.ag-orange-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-orange-jitter calc(3.2s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transition: transform calc(500ms * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+.ag-orange.ag-is-working .ag-orange-figure {
+  animation: ag-orange-buzz calc(0.95s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-orange.ag-act-pace .ag-orange-figure,
+.ag-orange.ag-act-worry .ag-orange-figure {
+  animation: ag-orange-fret calc(0.5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* Swoons dramatically, then pulls itself together. */
+.ag-orange.ag-act-faint .ag-orange-figure {
+  animation: ag-orange-faint calc(2.6s * var(--ag-duration-scale, 1)) cubic-bezier(0.3, 0.8, 0.4, 1) 1 both;
+}
+
+.ag-orange.ag-act-faint .ag-orange-shadow { transform: scale(1.25, 1.1); }
+
+/* Insomniac: suddenly wide awake. */
+.ag-orange.ag-act-jolt .ag-orange-figure {
+  animation: ag-orange-jolt calc(0.5s * var(--ag-duration-scale, 1)) cubic-bezier(0.3, 1.6, 0.5, 1) 1;
+}
+
+.ag-orange.ag-act-static .ag-orange-hair {
+  animation: ag-orange-hair-up calc(0.18s * var(--ag-duration-scale, 1)) ease-in-out 8 alternate;
+}
+
+.ag-orange.ag-is-speaking .ag-orange-figure {
+  animation: ag-orange-talk-body calc(0.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-orange.ag-is-drowsy .ag-orange-figure {
+  animation: ag-orange-droop calc(4.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-orange.ag-is-asleep .ag-orange-figure {
+  animation: ag-orange-sleep calc(4.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-orange.ag-is-asleep .ag-orange-hair,
+.ag-orange.ag-is-drowsy .ag-orange-hair {
+  transform: scaleY(0.82) rotate(-6deg);
+}
+
+/* ---------- Hair, sweat, sparks, bulb ---------- */
+.ag-orange-hair {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform calc(260ms * var(--ag-duration-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ag-orange-panic .ag-orange-hair {
+  animation: ag-orange-hair-shock calc(0.4s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-orange-sweat {
+  fill: var(--ag-c-sweat);
+  animation: ag-orange-sweat-drop calc(0.85s * var(--ag-duration-scale, 1)) ease-in infinite;
+}
+
+.ag-orange-zap {
+  fill: none;
+  stroke: var(--ag-c-bulb);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.4px #f59e0b);
+  opacity: 0;
+  animation: ag-orange-zap calc(0.3s * var(--ag-duration-scale, 1)) steps(1, end) 5 both;
+}
+
+.ag-orange-zap-2 { animation-delay: calc(0.1s * var(--ag-duration-scale, 1)); }
+.ag-orange-zap-3 { animation-delay: calc(0.2s * var(--ag-duration-scale, 1)); }
+
+.ag-orange-bulb {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.ag-orange-bulb-glass {
+  fill: var(--ag-c-bulb);
+  stroke: #ca8a04;
+  stroke-width: 0.3;
+}
+
+.ag-orange-bulb-base { fill: #a8a29e; }
+
+.ag-orange-bulb-rays {
+  stroke: #facc15;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+}
+
+.ag-orange-bulb-lit {
+  animation: ag-orange-bulb-pop calc(0.65s * var(--ag-duration-scale, 1)) cubic-bezier(0.22, 1.5, 0.36, 1) both;
+}
+
+/* Almost an idea: the bulb flickers… and goes out. */
+.ag-orange-bulb-flicker {
+  animation: ag-orange-bulb-flicker calc(1.8s * var(--ag-duration-scale, 1)) linear 1 both;
+}
+
+.ag-orange-bulb-flicker .ag-orange-bulb-glass {
+  fill: color-mix(in srgb, var(--ag-c-bulb) 45%, #e7e5e4);
+}
+
+.ag-orange-think-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-base) 55%, transparent);
+  stroke-width: 0.7;
+  stroke-dasharray: 2.5 2;
+  transform-origin: 0 0;
+  animation: ag-orange-spin calc(1.6s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+@keyframes ag-orange-jitter {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.5px) rotate(1.2deg); }
+}
+
+@keyframes ag-orange-buzz {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-0.5px); }
+  75% { transform: translateX(0.5px); }
+}
+
+@keyframes ag-orange-fret {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg) translateY(-0.3px); }
+}
+
+@keyframes ag-orange-faint {
+  0% { transform: rotate(0deg); }
+  12% { transform: rotate(6deg) translateY(-0.6px); }
+  32%, 70% { transform: rotate(-34deg) scale(0.96, 0.9); }
+  80% { transform: rotate(8deg); }
+  90% { transform: rotate(-3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ag-orange-jolt {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.9, 1.14) translateY(-1px); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ag-orange-hair-up {
+  from { transform: scaleY(1.1); }
+  to { transform: scaleY(1.32) rotate(3deg); }
+}
+
+@keyframes ag-orange-talk-body {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.2deg) translateY(-0.2px); }
+}
+
+@keyframes ag-orange-talk {
+  from { transform: scale(1, 0.5); }
+  to { transform: scale(1, 1.15); }
+}
+
+@keyframes ag-orange-droop {
+  0%, 100% { transform: translateY(0.4px) rotate(-2deg); }
+  50% { transform: translateY(0.7px) rotate(-3deg); }
+}
+
+@keyframes ag-orange-sleep {
+  0%, 100% { transform: translateY(0.8px) rotate(-5deg) scale(1.02, 0.97); }
+  50% { transform: translateY(1px) rotate(-5deg) scale(1.03, 0.95); }
+}
+
+@keyframes ag-orange-hair-shock {
+  from { transform: scaleY(1) rotate(-3deg); }
+  to { transform: scaleY(1.22) rotate(4deg); }
+}
+
+@keyframes ag-orange-sweat-drop {
+  0% { transform: translateY(-1px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(3.2px); opacity: 0; }
+}
+
+@keyframes ag-orange-zap {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes ag-orange-bulb-pop {
+  0% { transform: scale(0.2) translateY(2px); opacity: 0; }
+  70% { transform: scale(1.18) translateY(-1px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes ag-orange-bulb-flicker {
+  0% { opacity: 0; transform: scale(0.6); }
+  12% { opacity: 0.5; transform: scale(1); }
+  18% { opacity: 0.15; }
+  26% { opacity: 0.7; }
+  32% { opacity: 0.2; }
+  44% { opacity: 0.85; }
+  50% { opacity: 0.3; }
+  70% { opacity: 0.4; }
+  100% { opacity: 0; transform: scale(0.9) translateY(1px); }
+}
+
+@keyframes ag-orange-spin {
+  to { transform: rotate(-360deg); }
+}

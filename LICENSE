@@ -1,0 +1,73 @@
+Avatar AI is licensed in two parts: the engine is open source (MIT), and the
+characters are free to use in any project, but not to resell.
+
+Copyright (c) 2026 Daniel-Andress (https://github.com/Daniel-Andress)
+
+
+1. THE ENGINE: MIT LICENSE
+
+"The engine" is everything in this repository and in the avatar-ai package
+except the characters: src/core/, src/react/, the other files placed directly
+in src/, the website (playground/), scripts/, tests/ and examples/, and the
+files built from them (dist/, except dist/avatars/).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the engine and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. THE CHARACTERS: AVATAR AI CHARACTER LICENSE
+
+"The characters" are the contents of src/avatars/ and the files built from
+them (dist/avatars/): their drawings, animations, names, personalities and
+code, in their original form or modified.
+
+You may, free of charge:
+
+  a. use the characters in any project, personal or commercial, including
+     your own products, work for your clients, websites and apps;
+  b. modify them: colors, size, drawings, behavior and code;
+  c. distribute them as part of such a project, in source or compiled form.
+     When you share the project's source code, keep this license with the
+     characters.
+
+You may not:
+
+  d. sell, rent, sublicense or distribute the characters on their own,
+     original or modified, or as the main part of another product: for
+     example as assets, a pack, stickers, templates, a UI or design kit, or an
+     avatar or character library;
+  e. register the characters or their names as trademarks, or present them as
+     your own creation.
+
+Forks of this repository on GitHub, and copies made to contribute to it, are
+allowed. Any other use, such as a commercial license for the cases in (d),
+needs the written permission of the copyright holder.
+
+THE CHARACTERS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THE CHARACTERS OR THEIR USE.
+
+
+3. CONTRIBUTIONS
+
+By sending a contribution to this repository (for example a pull request), you
+agree that it is licensed under the part of this license that covers what it
+changes, and that the copyright holder may also offer it under other terms,
+including commercial licenses.

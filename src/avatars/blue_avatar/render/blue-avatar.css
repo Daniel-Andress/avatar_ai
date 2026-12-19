@@ -1,0 +1,355 @@
+/* Bit — analytical cyber-cube. Colors come from --ag-c-* (see BIT_PALETTE). */
+.ag-blue {
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--ag-c-base) 35%, transparent));
+}
+
+.ag-blue-stop-light { stop-color: var(--ag-c-light); }
+.ag-blue-stop-base { stop-color: var(--ag-c-base); }
+.ag-blue-stop-shade { stop-color: var(--ag-c-shade); }
+.ag-blue-stop-visor { stop-color: var(--ag-c-visor); }
+.ag-blue-stop-visor-deep { stop-color: color-mix(in srgb, var(--ag-c-visor) 70%, var(--ag-c-shade)); }
+
+.ag-blue-hair { fill: var(--ag-c-hair); }
+
+.ag-blue-hair-shine {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-light) 60%, white);
+  stroke-width: 0.65;
+  stroke-linecap: round;
+}
+
+.ag-blue-glass {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+}
+
+.ag-blue-shadow {
+  fill: rgba(15, 23, 42, 0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ag-blue-led { fill: var(--ag-c-led); }
+
+.ag-blue-led-chevron {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-led) 60%, white);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ag-blue-glyph { fill: var(--ag-c-led); }
+.ag-blue-glyph-hot { fill: #fb7185; }
+
+.ag-blue-mouth { fill: var(--ag-c-accent); }
+.ag-blue-mouth-bar { opacity: 0.8; }
+
+.ag-blue-mouth-line {
+  fill: none;
+  stroke: var(--ag-c-accent);
+  stroke-width: 0.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Talking: an equalizer instead of a mouth. */
+.ag-blue-eq {
+  fill: var(--ag-c-accent);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ag-blue-eq calc(0.42s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-blue-eq-1 { animation-delay: calc(-0.14s * var(--ag-duration-scale, 1)); }
+.ag-blue-eq-2 { animation-delay: calc(-0.28s * var(--ag-duration-scale, 1)); }
+
+/* ---------- Figure ---------- */
+.ag-blue-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-blue-hover calc(4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-blue.ag-is-working .ag-blue-figure {
+  animation: ag-blue-process calc(1.25s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-blue.ag-is-drowsy .ag-blue-figure {
+  animation: ag-blue-sag calc(5s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-blue.ag-is-asleep .ag-blue-figure {
+  animation: none;
+  transform: translateY(0.6px) scale(1.01, 0.98);
+}
+
+.ag-blue-screen {
+  transition: opacity calc(300ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-blue.ag-is-drowsy .ag-blue-screen { opacity: 0.7; }
+
+/* ---------- Antenna ---------- */
+.ag-blue-antenna {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+}
+
+.ag-blue-antenna-stem {
+  stroke: var(--ag-c-shade);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.ag-blue-antenna-tip {
+  fill: var(--ag-c-accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 200ms ease;
+}
+
+.ag-blue-scanning .ag-blue-antenna-tip {
+  fill: color-mix(in srgb, var(--ag-c-led) 50%, white);
+  animation: ag-blue-beacon calc(0.65s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+/* Signal: the tip blinks a little pattern and sends radio waves. */
+.ag-blue.ag-act-signal .ag-blue-antenna-tip {
+  animation: ag-blue-morse calc(2.2s * var(--ag-duration-scale, 1)) steps(1, end) 1 both;
+}
+
+.ag-blue.ag-act-signal .ag-blue-antenna {
+  animation: ag-blue-antenna-perk calc(2.2s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+.ag-blue-wave {
+  fill: none;
+  stroke: var(--ag-c-accent);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+  opacity: 0;
+  animation: ag-blue-wave calc(0.9s * var(--ag-duration-scale, 1)) ease-out 2 both;
+}
+
+.ag-blue-wave-2 { animation-delay: calc(0.25s * var(--ag-duration-scale, 1)); }
+
+/* A gust or a poke makes the antenna spring. */
+.ag-blue.ag-act-glitch .ag-blue-antenna,
+.ag-blue.ag-act-alert .ag-blue-antenna {
+  animation: ag-blue-antenna-spring calc(0.9s * var(--ag-duration-scale, 1)) ease-out 1;
+}
+
+/* ---------- Visor effects ---------- */
+.ag-blue.ag-act-glitch .ag-blue-face {
+  animation: ag-blue-glitch calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) 2;
+}
+
+.ag-blue-ghost {
+  opacity: 0.6;
+  mix-blend-mode: screen;
+}
+
+.ag-blue-ghost-c {
+  animation: ag-blue-ghost-c calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) 2 both;
+}
+
+.ag-blue-ghost-m {
+  animation: ag-blue-ghost-m calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) 2 both;
+}
+
+.ag-blue-ghost-c .ag-blue-led,
+.ag-blue-ghost-c .ag-blue-glyph { fill: #22d3ee; }
+
+.ag-blue-ghost-m .ag-blue-led,
+.ag-blue-ghost-m .ag-blue-glyph { fill: #e879f9; }
+
+.ag-blue-ghost .ag-blue-led-chevron { stroke: currentColor; }
+.ag-blue-ghost-c { color: #22d3ee; }
+.ag-blue-ghost-m { color: #e879f9; }
+
+.ag-blue.ag-act-error .ag-blue-figure {
+  animation: ag-blue-error calc(0.12s * var(--ag-duration-scale, 1)) linear 6;
+}
+
+.ag-blue-boot-frame {
+  fill: none;
+  stroke: var(--ag-c-led);
+  stroke-width: 0.25;
+}
+
+.ag-blue-boot-bar {
+  fill: var(--ag-c-led);
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: ag-blue-boot calc(1.2s * var(--ag-duration-scale, 1)) steps(8, end) 1 both;
+}
+
+.ag-blue-battery {
+  fill: none;
+  stroke: var(--ag-c-led);
+  stroke-width: 0.2;
+}
+
+.ag-blue-battery-tip { fill: var(--ag-c-led); }
+
+.ag-blue-battery-level {
+  fill: #f87171;
+  animation: ag-blue-blink calc(1s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+/* Screensaver: a pixel bouncing around the visor (with a new color at every bounce). */
+.ag-blue-saver-x {
+  animation: ag-blue-saver-x calc(2.3s * var(--ag-duration-scale, 1)) linear infinite alternate;
+}
+
+.ag-blue-saver-y {
+  animation: ag-blue-saver-y calc(1.6s * var(--ag-duration-scale, 1)) linear infinite alternate;
+}
+
+.ag-blue-saver-dot {
+  fill: var(--ag-c-accent);
+  animation: ag-blue-saver-hue calc(4.6s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-blue-scanline {
+  fill: color-mix(in srgb, var(--ag-c-accent) 72%, transparent);
+  animation: ag-blue-sweep calc(1.35s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-blue-data-bar {
+  fill: color-mix(in srgb, var(--ag-c-led) 85%, transparent);
+  animation: ag-blue-blip calc(0.55s * var(--ag-duration-scale, 1)) steps(2, end) infinite alternate;
+}
+
+.ag-blue-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ag-c-accent) 42%, transparent);
+  stroke-width: 0.7;
+  stroke-dasharray: 4 2.5;
+  transform-origin: 0 0;
+  animation: ag-blue-spin calc(2.6s * var(--ag-duration-scale, 1)) linear infinite;
+}
+
+@keyframes ag-blue-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.8px); }
+}
+
+@keyframes ag-blue-process {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025, 0.98); }
+}
+
+@keyframes ag-blue-sag {
+  0%, 100% { transform: translateY(0.3px); }
+  50% { transform: translateY(0.7px) scale(1.01, 0.985); }
+}
+
+@keyframes ag-blue-beacon {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes ag-blue-morse {
+  0%, 12%, 20%, 28%, 52%, 64%, 76% { fill: var(--ag-c-accent); }
+  6%, 16%, 24%, 34%, 58%, 70%, 88% { fill: #f8fafc; }
+  100% { fill: var(--ag-c-accent); }
+}
+
+@keyframes ag-blue-antenna-perk {
+  0%, 100% { transform: rotate(0deg); }
+  20%, 80% { transform: rotate(-8deg) scaleY(1.08); }
+}
+
+@keyframes ag-blue-antenna-spring {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(22deg); }
+  40% { transform: rotate(-16deg); }
+  60% { transform: rotate(9deg); }
+  80% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes ag-blue-wave {
+  0% { opacity: 0; transform: translateX(-0.6px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(0.8px); }
+}
+
+@keyframes ag-blue-glitch {
+  0% { transform: translate(0, 0); }
+  15% { transform: translate(-0.9px, 0.2px); }
+  30% { transform: translate(0.7px, -0.3px); }
+  45% { transform: translate(0, 0); }
+  60% { transform: translate(1.1px, 0); }
+  75% { transform: translate(-0.4px, 0.3px); }
+  90% { transform: translate(0, 0); }
+}
+
+@keyframes ag-blue-ghost-c {
+  0% { transform: translate(-0.8px, 0); }
+  30% { transform: translate(-1.4px, 0.3px); }
+  60% { transform: translate(-0.4px, -0.2px); }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes ag-blue-ghost-m {
+  0% { transform: translate(0.8px, 0); }
+  30% { transform: translate(1.3px, -0.3px); }
+  60% { transform: translate(0.5px, 0.2px); }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes ag-blue-error {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.5px); }
+}
+
+@keyframes ag-blue-boot {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes ag-blue-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes ag-blue-saver-x {
+  from { transform: translateX(-5.9px); }
+  to { transform: translateX(5.9px); }
+}
+
+@keyframes ag-blue-saver-y {
+  from { transform: translateY(-3.6px); }
+  to { transform: translateY(4.2px); }
+}
+
+@keyframes ag-blue-saver-hue {
+  0% { fill: var(--ag-c-accent); }
+  25% { fill: #e879f9; }
+  50% { fill: #facc15; }
+  75% { fill: #4ade80; }
+}
+
+@keyframes ag-blue-eq {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1.2); }
+}
+
+@keyframes ag-blue-sweep {
+  0% { transform: translateY(-4.5px); opacity: 0.25; }
+  50% { transform: translateY(5.2px); opacity: 0.95; }
+  100% { transform: translateY(-4.5px); opacity: 0.25; }
+}
+
+@keyframes ag-blue-blip {
+  from { opacity: 0.25; }
+  to { opacity: 0.95; }
+}
+
+@keyframes ag-blue-spin {
+  to { transform: rotate(360deg); }
+}

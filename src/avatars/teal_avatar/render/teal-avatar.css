@@ -1,0 +1,354 @@
+/* Rune — 16-bit mage. Colors come from --ag-c-* (see RUNE_PALETTE). Inside the SVG, 1px = one sprite pixel. */
+.ag-teal {
+  --ag-px: calc(var(--ag-size) / 32);
+}
+
+.ag-teal-o { fill: var(--ag-c-outline); }
+.ag-teal-l { fill: var(--ag-c-light); }
+.ag-teal-h { fill: var(--ag-c-robe); }
+.ag-teal-s { fill: var(--ag-c-shade); }
+.ag-teal-g { fill: var(--ag-c-trim); }
+.ag-teal-f { fill: var(--ag-c-void); }
+.ag-teal-c { fill: var(--ag-c-crystal); }
+.ag-teal-core { fill: color-mix(in srgb, var(--ag-c-crystal) 35%, white); }
+.ag-teal-w { fill: var(--ag-c-wood); }
+.ag-teal-spark { fill: var(--ag-c-spark); }
+.ag-teal-page { fill: color-mix(in srgb, var(--ag-c-trim) 22%, white); }
+.ag-teal-flame { fill: color-mix(in srgb, var(--ag-c-trim) 30%, white); }
+.ag-teal-wax { fill: var(--ag-c-spark); }
+.ag-teal-ink { fill: color-mix(in srgb, var(--ag-c-crystal) 65%, var(--ag-c-shade)); }
+.ag-teal-smoke { fill: color-mix(in srgb, var(--ag-c-outline) 35%, #cbd5e1); }
+.ag-teal-shadow { fill: rgba(15, 23, 42, 0.14); }
+
+.ag-teal-eye { fill: var(--ag-c-eye); }
+.ag-teal-eye-dim { opacity: 0.5; }
+.ag-teal-crystal-glow { fill: var(--ag-c-crystal); opacity: 0.22; }
+.ag-teal-candle-glow { fill: var(--ag-c-trim); opacity: 0.16; }
+
+/* ---------- Idle ---------- */
+.ag-teal-tip {
+  animation: ag-teal-sway calc(2.8s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-core {
+  animation: ag-teal-twinkle-core calc(3.2s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-teal-sway {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(1px); }
+}
+
+@keyframes ag-teal-twinkle-core {
+  0%, 100% { fill: color-mix(in srgb, var(--ag-c-crystal) 35%, white); }
+  85% { fill: white; }
+  92% { fill: color-mix(in srgb, var(--ag-c-crystal) 35%, white); }
+}
+
+/* ---------- Walk: one boot after the other, a pixel up between steps ---------- */
+.ag-teal-step { visibility: hidden; }
+
+.ag-teal.ag-gait-walk .ag-teal-boots { visibility: hidden; }
+
+.ag-teal.ag-gait-walk .ag-teal-step-a {
+  animation: ag-retro-frame-a calc(380ms * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal.ag-gait-walk .ag-teal-step-b {
+  animation: ag-retro-frame-b calc(380ms * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal.ag-gait-walk .ag-teal-figure,
+.ag-teal.ag-gait-glide .ag-teal-figure {
+  animation: ag-teal-step calc(380ms * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-teal-step {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-1px); }
+}
+
+/* ---------- Spell: the staff rises and the crystal bursts ---------- */
+.ag-teal.ag-act-spell .ag-teal-staff {
+  animation: ag-teal-raise calc(1.7s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-teal.ag-act-spell .ag-teal-core,
+.ag-teal-channeling .ag-teal-core {
+  animation: ag-teal-flash calc(0.3s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-crystal-glow {
+  animation: ag-teal-glow calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-burst {
+  opacity: 0;
+  animation: ag-teal-burst-0 calc(0.42s * var(--ag-duration-scale, 1)) steps(1, end) calc(0.3s * var(--ag-duration-scale, 1)) 3 forwards;
+}
+
+.ag-teal-burst-1 { animation-name: ag-teal-burst-1; }
+.ag-teal-burst-2 { animation-name: ag-teal-burst-2; }
+
+@keyframes ag-teal-raise {
+  0%, 100% { transform: translateY(0); }
+  8% { transform: translateY(-1px); }
+  16% { transform: translateY(-2px); }
+  84% { transform: translateY(-1px); }
+  92% { transform: translateY(0); }
+}
+
+@keyframes ag-teal-flash {
+  0%, 100% { fill: white; }
+  50% { fill: var(--ag-c-crystal); }
+}
+
+@keyframes ag-teal-glow {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.34; }
+}
+
+@keyframes ag-teal-burst-0 {
+  0% { opacity: 1; }
+  33%, 100% { opacity: 0; }
+}
+
+@keyframes ag-teal-burst-1 {
+  0% { opacity: 0; }
+  33% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+
+@keyframes ag-teal-burst-2 {
+  0% { opacity: 0; }
+  66% { opacity: 1; }
+  99%, 100% { opacity: 0; }
+}
+
+/* ---------- Channel (working) and levitate: runes rise around it ---------- */
+.ag-teal-rune {
+  opacity: 0;
+  animation: ag-teal-rune calc(2.4s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-rune-1 { animation-delay: calc(-0.8s * var(--ag-duration-scale, 1)); }
+.ag-teal-rune-2 { animation-delay: calc(-1.6s * var(--ag-duration-scale, 1)); }
+
+@keyframes ag-teal-rune {
+  0% { opacity: 1; transform: translateY(0); }
+  20% { opacity: 1; transform: translateY(-2px); }
+  40% { opacity: 1; transform: translateY(-4px); }
+  60% { opacity: 0.6; transform: translateY(-6px); }
+  80%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+.ag-teal.ag-act-levitate .ag-teal-figure {
+  animation: ag-teal-levitate calc(3s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-teal.ag-act-levitate .ag-teal-shadow-px { opacity: 0.5; }
+
+@keyframes ag-teal-levitate {
+  0%, 100% { transform: translateY(0); }
+  6% { transform: translateY(-1px); }
+  12% { transform: translateY(-2px); }
+  18% { transform: translateY(-3px); }
+  30% { transform: translateY(-4px); }
+  42% { transform: translateY(-3px); }
+  54% { transform: translateY(-4px); }
+  66% { transform: translateY(-3px); }
+  78% { transform: translateY(-4px); }
+  86% { transform: translateY(-2px); }
+  93% { transform: translateY(-1px); }
+}
+
+/* ---------- Grimoire: a page keeps flipping ---------- */
+.ag-teal-flip {
+  animation: ag-retro-frame-a calc(0.5s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+/* ---------- Level up ---------- */
+.ag-teal-caption {
+  animation: ag-teal-caption calc(1.8s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-teal-level {
+  animation: ag-teal-level calc(0.24s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-teal-caption {
+  0% { opacity: 1; transform: translateY(4px); }
+  10% { opacity: 1; transform: translateY(3px); }
+  20% { opacity: 1; transform: translateY(2px); }
+  30% { opacity: 1; transform: translateY(1px); }
+  40% { opacity: 1; transform: translateY(0); }
+  85% { opacity: 0; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  95%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes ag-teal-level {
+  0%, 100% { fill: var(--ag-c-trim); }
+  50% { fill: var(--ag-c-crystal); }
+}
+
+/* ---------- Captions: ? and ! ---------- */
+.ag-teal-bob {
+  animation: ag-teal-bob calc(0.9s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-pop {
+  animation: ag-teal-pop calc(0.9s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+@keyframes ag-teal-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+@keyframes ag-teal-pop {
+  0% { transform: translateY(2px); }
+  15% { transform: translateY(-1px); }
+  30%, 100% { transform: translateY(0); }
+}
+
+/* ---------- Shield (poked), smoke (a spell backfires), sparkles (petted) ---------- */
+.ag-teal-shield {
+  opacity: 0;
+  animation: ag-teal-shield calc(0.9s * var(--ag-duration-scale, 1)) steps(1, end) forwards;
+}
+
+@keyframes ag-teal-shield {
+  0% { opacity: 0.9; }
+  15% { opacity: 0; }
+  30% { opacity: 0.9; }
+  45% { opacity: 0; }
+  60% { opacity: 0.6; }
+  80%, 100% { opacity: 0; }
+}
+
+.ag-teal-puff {
+  opacity: 0;
+  animation: ag-teal-puff calc(1.2s * var(--ag-duration-scale, 1)) steps(1, end) forwards;
+}
+
+.ag-teal-puff-1 { animation-delay: calc(0.15s * var(--ag-duration-scale, 1)); }
+.ag-teal-puff-2 { animation-delay: calc(0.3s * var(--ag-duration-scale, 1)); }
+
+@keyframes ag-teal-puff {
+  0% { opacity: 1; transform: translateY(0); }
+  25% { opacity: 1; transform: translateY(-1px); }
+  50% { opacity: 0.7; transform: translateY(-2px); }
+  75% { opacity: 0.4; transform: translateY(-3px); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+
+.ag-teal-twinkle {
+  animation: ag-retro-frame-a calc(0.5s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-twinkle-1 { animation-name: ag-retro-frame-b; }
+
+/* ---------- Gust: the tip of the hood flops ---------- */
+.ag-teal.ag-act-gust .ag-teal-tip {
+  animation: none;
+  transform: translateX(2px);
+}
+
+/* ---------- Teleport: flicker out, flicker in, with a beam ---------- */
+.ag-teal.ag-act-warp .ag-teal-figure {
+  animation: ag-teal-warp calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) forwards;
+}
+
+.ag-teal.ag-act-arrive .ag-teal-figure {
+  animation: ag-teal-arrive calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) both;
+}
+
+.ag-teal.ag-act-warp .ag-teal-shadow-px { opacity: 0; }
+
+.ag-teal-beam {
+  fill: var(--ag-c-eye);
+  opacity: 0;
+  animation: ag-teal-beam calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) forwards;
+}
+
+@keyframes ag-teal-warp {
+  0% { opacity: 1; }
+  15% { opacity: 0; }
+  30% { opacity: 1; }
+  45% { opacity: 0; }
+  60% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+@keyframes ag-teal-arrive {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  40% { opacity: 0; }
+  55% { opacity: 1; }
+  70% { opacity: 0; }
+  85%, 100% { opacity: 1; }
+}
+
+@keyframes ag-teal-beam {
+  0% { opacity: 0.9; }
+  20% { opacity: 0.5; }
+  40% { opacity: 0.9; }
+  60% { opacity: 0.4; }
+  80%, 100% { opacity: 0; }
+}
+
+/* ---------- Candle (sleepy) and slumber (asleep) ---------- */
+.ag-teal-flame-a {
+  animation: ag-retro-frame-a calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-flame-b {
+  animation: ag-retro-frame-b calc(0.6s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-candle-glow {
+  animation: ag-teal-candle calc(1.2s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+@keyframes ag-teal-candle {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.24; }
+}
+
+.ag-teal.ag-is-asleep .ag-teal-upper { transform: translateY(2px); }
+.ag-teal.ag-is-asleep .ag-teal-boots,
+.ag-teal.ag-is-asleep .ag-teal-step { visibility: hidden; }
+
+.ag-teal.ag-is-asleep .ag-teal-tip {
+  animation: none;
+  transform: translate(1px, 1px);
+}
+
+.ag-teal.ag-is-asleep .ag-teal-core { animation: none; fill: var(--ag-c-crystal); }
+
+.ag-teal-z {
+  opacity: 0;
+  animation: ag-teal-z calc(2.8s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-z-2 { animation-delay: calc(-1.4s * var(--ag-duration-scale, 1)); }
+
+@keyframes ag-teal-z {
+  0% { opacity: 1; transform: translate(0, 0); }
+  25% { opacity: 1; transform: translate(1px, -1px); }
+  50% { opacity: 1; transform: translate(1px, -2px); }
+  75% { opacity: 0.5; transform: translate(2px, -3px); }
+  100% { opacity: 0; transform: translate(2px, -4px); }
+}
+
+/* ---------- Talking: the mouth flickers in the dark ---------- */
+.ag-teal-mouth {
+  animation: ag-retro-flicker calc(0.26s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}
+
+.ag-teal-sweat {
+  animation: ag-teal-bob calc(0.5s * var(--ag-duration-scale, 1)) steps(1, end) infinite;
+}

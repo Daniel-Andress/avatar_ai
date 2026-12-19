@@ -1,0 +1,288 @@
+/* Nube — sleepy cloud. Colors come from --ag-c-* (see NUBE_PALETTE). */
+.ag-cyan {
+  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--ag-c-shade) 30%, transparent));
+}
+
+.ag-cyan-stop-light,
+.ag-cyan-stop-base,
+.ag-cyan-stop-shade {
+  transition: stop-color calc(700ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-cyan-stop-light { stop-color: var(--ag-c-light); }
+.ag-cyan-stop-base { stop-color: var(--ag-c-base); }
+.ag-cyan-stop-shade { stop-color: var(--ag-c-shade); }
+
+/* Raining: the cloud turns grey. */
+.ag-cyan.ag-act-rain .ag-cyan-stop-light { stop-color: #f1f5f9; }
+.ag-cyan.ag-act-rain .ag-cyan-stop-base { stop-color: #cbd5e1; }
+.ag-cyan.ag-act-rain .ag-cyan-stop-shade { stop-color: #94a3b8; }
+
+.ag-cyan-ink { fill: var(--ag-c-ink); }
+.ag-cyan-dim { opacity: 0.7; }
+
+.ag-cyan-stroke {
+  fill: none;
+  stroke: var(--ag-c-ink);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.ag-cyan-stroke-bold { stroke-width: 1.15; }
+
+.ag-cyan-cheek {
+  fill: var(--ag-c-cheek);
+  opacity: 0.4;
+  transition: opacity calc(300ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-cyan.ag-act-rainbow .ag-cyan-cheek { opacity: 0.75; }
+
+.ag-cyan-gloss {
+  fill: #fff;
+  opacity: 0.5;
+}
+
+.ag-cyan-yawn,
+.ag-cyan-talk {
+  fill: var(--ag-c-ink);
+  transform-box: fill-box;
+  transform-origin: 50% 25%;
+}
+
+.ag-cyan-yawn { animation: ag-cyan-yawn calc(1.8s * var(--ag-duration-scale, 1)) ease-in-out 1 both; }
+.ag-cyan-talk { animation: ag-cyan-talk calc(0.42s * var(--ag-duration-scale, 1)) ease-in-out infinite; }
+
+.ag-cyan-shadow {
+  fill: rgba(15, 23, 42, 0.1);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-cyan-shadow calc(4.2s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* ---------- Body: always hovering a little ---------- */
+.ag-cyan-figure {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ag-cyan-hover calc(4.2s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+  transition: transform calc(800ms * var(--ag-duration-scale, 1)) ease;
+}
+
+.ag-cyan.ag-is-drowsy .ag-cyan-figure {
+  animation: ag-cyan-sink calc(5.4s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-cyan.ag-is-asleep .ag-cyan-figure {
+  animation: ag-cyan-sleep calc(4.6s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-cyan.ag-is-asleep .ag-cyan-shadow,
+.ag-cyan.ag-is-drowsy .ag-cyan-shadow {
+  animation: none;
+  transform: scale(1.1, 1.1);
+}
+
+.ag-cyan.ag-act-puff .ag-cyan-figure {
+  animation: ag-cyan-puff calc(1.6s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+.ag-cyan.ag-act-waking .ag-cyan-figure {
+  animation: ag-cyan-stretch calc(1.5s * var(--ag-duration-scale, 1)) ease-in-out 1;
+}
+
+/* Gust: stretched out by the wind. */
+.ag-cyan.ag-act-windy .ag-cyan-figure {
+  animation: ag-cyan-windy calc(1.5s * var(--ag-duration-scale, 1)) ease-out 1;
+}
+
+.ag-cyan.ag-act-rain .ag-cyan-figure {
+  animation: ag-cyan-sulk calc(1.8s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-cyan.ag-is-speaking .ag-cyan-figure {
+  animation: ag-cyan-talk-body calc(0.84s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+.ag-cyan.ag-is-working .ag-cyan-figure {
+  animation: ag-cyan-think calc(1.7s * var(--ag-duration-scale, 1)) ease-in-out infinite;
+}
+
+/* ---------- Effects ---------- */
+.ag-cyan-z { stroke: var(--ag-c-accent); }
+
+.ag-cyan-scatter {
+  fill: none;
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-cyan-scatter-1 calc(0.9s * var(--ag-duration-scale, 1)) ease-out 1 both;
+}
+
+.ag-cyan-scatter-2 { animation-name: ag-cyan-scatter-2; }
+.ag-cyan-scatter-3 { animation-name: ag-cyan-scatter-3; }
+
+.ag-cyan-drop {
+  fill: #60a5fa;
+  opacity: 0;
+  animation: ag-cyan-fall calc(0.8s * var(--ag-duration-scale, 1)) ease-in infinite;
+}
+
+.ag-cyan-drop-1 { animation-delay: calc(0.27s * var(--ag-duration-scale, 1)); }
+.ag-cyan-drop-2 { animation-delay: calc(0.53s * var(--ag-duration-scale, 1)); }
+
+.ag-cyan-band {
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ag-cyan-rainbow calc(2.6s * var(--ag-duration-scale, 1)) ease-out 1 both;
+}
+
+.ag-cyan-band-1 { stroke: #fda4af; }
+.ag-cyan-band-2 { stroke: #fde68a; animation-delay: calc(0.08s * var(--ag-duration-scale, 1)); }
+.ag-cyan-band-3 { stroke: #a5f3fc; animation-delay: calc(0.16s * var(--ag-duration-scale, 1)); }
+
+.ag-cyan-bubble {
+  fill: color-mix(in srgb, var(--ag-c-light) 92%, transparent);
+  stroke: var(--ag-c-cheek);
+  stroke-width: 0.45;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-cyan-rise calc(2.1s * var(--ag-duration-scale, 1)) ease-out infinite;
+}
+
+.ag-cyan-bubble-2 { animation-delay: calc(0.4s * var(--ag-duration-scale, 1)); }
+
+.ag-cyan-dream-star {
+  fill: #fde047;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ag-cyan-twinkle calc(0.7s * var(--ag-duration-scale, 1)) ease-in-out infinite alternate;
+}
+
+.ag-cyan-snore {
+  fill: color-mix(in srgb, var(--ag-c-light) 80%, transparent);
+  stroke: var(--ag-c-cheek);
+  stroke-width: 0.35;
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: ag-cyan-snore calc(3.2s * var(--ag-duration-scale, 1)) ease-in-out 1 both;
+}
+
+@keyframes ag-cyan-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2px); }
+}
+
+@keyframes ag-cyan-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.88); opacity: 0.7; }
+}
+
+@keyframes ag-cyan-sink {
+  0%, 100% { transform: translateY(0.9px) scale(1.01, 0.99); }
+  50% { transform: translateY(1.3px) scale(1.02, 0.98); }
+}
+
+@keyframes ag-cyan-sleep {
+  0%, 100% { transform: translateY(1.4px) scale(1.02, 0.97); }
+  50% { transform: translateY(1.7px) scale(1.04, 0.95); }
+}
+
+@keyframes ag-cyan-puff {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.13, 1.1); }
+  60% { transform: scale(1.1, 1.12); }
+}
+
+@keyframes ag-cyan-stretch {
+  0%, 100% { transform: translateY(1px) scale(1); }
+  45% { transform: translateY(-0.6px) scale(0.94, 1.08); }
+}
+
+@keyframes ag-cyan-windy {
+  0% { transform: skewX(0deg) scaleX(1); }
+  25% { transform: skewX(calc(var(--ag-facing) * -14deg)) scaleX(1.1); }
+  70% { transform: skewX(calc(var(--ag-facing) * -4deg)) scaleX(1.03); }
+  100% { transform: skewX(0deg) scaleX(1); }
+}
+
+@keyframes ag-cyan-sulk {
+  0%, 100% { transform: translateY(0.4px); }
+  50% { transform: translateY(0.9px) scale(1.01, 0.98); }
+}
+
+@keyframes ag-cyan-talk-body {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-0.4px) scale(1.01, 0.99); }
+}
+
+@keyframes ag-cyan-think {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1.4px) scale(1.03, 0.98); }
+}
+
+@keyframes ag-cyan-yawn {
+  0% { transform: scale(0.3, 0.2); }
+  35%, 70% { transform: scale(1, 1); }
+  100% { transform: scale(0.4, 0.25); }
+}
+
+@keyframes ag-cyan-talk {
+  0%, 100% { transform: scale(0.8, 0.35); }
+  30% { transform: scale(1, 1); }
+  55% { transform: scale(0.9, 0.55); }
+  80% { transform: scale(1, 0.85); }
+}
+
+@keyframes ag-cyan-fall {
+  0% { opacity: 0; transform: translateY(0); }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(5.5px); }
+}
+
+@keyframes ag-cyan-rainbow {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  35% { stroke-dashoffset: 0; opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes ag-cyan-rise {
+  0% { transform: translate(0, 1px) scale(0.55); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(1.8px, -7.5px) scale(1.1); opacity: 0; }
+}
+
+@keyframes ag-cyan-twinkle {
+  from { transform: scale(0.7) rotate(0deg); }
+  to { transform: scale(1.15) rotate(45deg); }
+}
+
+@keyframes ag-cyan-snore {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  45% { transform: scale(1.35); opacity: 0.9; }
+  60% { transform: scale(0.9); opacity: 0.9; }
+  88% { transform: scale(1.6); opacity: 0.85; }
+  92% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+
+@keyframes ag-cyan-scatter-1 {
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to { opacity: 0; transform: translate(-4px, -5px) rotate(-30deg) scale(0.6); }
+}
+
+@keyframes ag-cyan-scatter-2 {
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to { opacity: 0; transform: translate(3px, -6px) rotate(25deg) scale(0.6); }
+}
+
+@keyframes ag-cyan-scatter-3 {
+  from { opacity: 1; transform: translate(0, 0) scale(1); }
+  to { opacity: 0; transform: translate(5px, 1px) rotate(40deg) scale(0.6); }
+}
