@@ -1,5 +1,9 @@
 # Avatar AI
 
+[![npm](https://img.shields.io/npm/v/avatar-ai?label=npm&color=4f46e5)](https://www.npmjs.com/package/avatar-ai) [![Website](https://img.shields.io/badge/website-try%20it-4f46e5)](https://daniel-andress.github.io/avatar_ai/) [![License](https://img.shields.io/badge/license-MIT%20engine%20%2B%20free%20characters-555)](https://github.com/Daniel-Andress/avatar_ai/blob/main/LICENSE)
+
+<a href="https://daniel-andress.github.io/avatar_ai/"><img src="https://raw.githubusercontent.com/Daniel-Andress/avatar_ai/main/docs/media/hero.gif" alt="Eight Avatar AI characters on a dark stage: a cursor pokes the knight, pets the green orb and swipes past the cloud, while the robot thinks and then answers" width="960"></a>
+
 Living SVG characters for AI assistants and chat UIs. Each one has its own personality: moods, habits, ways of moving and reactions to the pointer. Drop one in with a single line and tell it when your assistant is thinking or talking; it does the rest.
 
 ```tsx
@@ -219,6 +223,7 @@ npm run typecheck    # TypeScript
 npm run build:lib    # the npm package, into dist/
 npm run build:site   # the website, into site/ (what GitHub Pages serves)
 npm run build:demo   # the website in a single offline file, demo/index.html (without downloads)
+npm run media        # re-records docs/media/hero.gif and playground/public/social.png (needs Chrome or Edge, and ffmpeg)
 ```
 
 ```
@@ -230,7 +235,9 @@ src/
   index.ts     the avatar-ai entry (core + the whole cast + <Avatar> by id)
   registry.ts  the cast
 playground/    the website (Vite): home, studio, gallery, chat; text in src/i18n/, downloads in src/download/
-scripts/       build-lib.mjs, the package build
+               scene.html: the scenes behind the README animation and the link preview (not in the build)
+scripts/       build-lib.mjs (the package build) and media.mjs (the README animation and link preview)
+docs/          the Spanish guide and the README media
 tests/         Vitest suites
 ```
 
@@ -238,7 +245,7 @@ tests/         Vitest suites
 
 1. **The website.** Every push to `main` runs the tests and publishes the site on GitHub Pages (`.github/workflows/pages.yml`; in the repository, *Settings → Pages → Source: GitHub Actions*).
 2. **Links.** `playground/src/site.ts` holds the repository and website URLs. A fork changes them there; while one is empty, the links to it stay hidden.
-3. **The package.** `npm login`, then `npm publish`. `prepublishOnly` runs the tests and builds `dist/` first; `npm pack --dry-run` shows exactly what goes out.
+3. **The package.** `npm login`, then `npm publish --tag latest` (npm asks for a tag while the version is a beta; `latest` is what `npm install avatar-ai` installs). `prepublishOnly` runs the tests and builds `dist/` first; `npm pack --dry-run` shows exactly what goes out.
 
 ## License
 
@@ -247,8 +254,14 @@ In two parts (details in [LICENSE](LICENSE)):
 - **The engine** (`src/core`, `src/react` and the rest of the code) is **MIT**.
 - **The characters** (`src/avatars`) are **free to use in any project, personal or commercial**, and you can change them as you like. What you cannot do is sell or redistribute the characters themselves, alone or as a pack, kit or avatar library.
 
-For anything else, such as a custom character for your brand, [open an issue](https://github.com/Daniel-Andress/avatar_ai/issues).
+For a commercial license, see the next section.
+
+## A character for your brand
+
+Want a mascot of your own? I design new characters in your colors and style, with a personality to match: habits, a signature move and reactions in the tone of your brand. They are delivered on this same engine, with a commercial license. **[Request yours](https://github.com/Daniel-Andress/avatar_ai/issues/new?template=custom-character.yml)**. The same form covers commercial licenses for kits, templates and products.
 
 ## Contributing
 
-Issues and pull requests are welcome. By sending one you accept section 3 of the [LICENSE](LICENSE).
+Bugs and ideas: [open an issue](https://github.com/Daniel-Andress/avatar_ai/issues/new/choose).
+
+Pull requests are welcome too. By sending one you accept section 3 of the [LICENSE](LICENSE).

@@ -141,6 +141,21 @@ const en = {
       ['The whole cast', 'Import from avatar-ai and pick any character by its id, such as character="teal".']
     ] as [title: string, text: string][],
     waysCta: 'Choose a character',
+    brandEyebrow: 'For companies',
+    brandTitle: 'A character made for your brand',
+    brandLead:
+      'Your own mascot, with a personality of its own: drawn in your colors and style, it greets your users, thinks while your AI answers and reacts the way your brand would.',
+    brandPoints: [
+      ['Designed for you', 'A new character born from your brand: its colors, its shapes and its attitude.'],
+      ['A personality of its own', 'Habits, a signature move and reactions in the tone of your brand.'],
+      ['Ready to use', 'Delivered for your app or website, on the same engine and with a commercial license.']
+    ] as [title: string, text: string][],
+    brandCta: 'Request your character',
+    brandEmail: 'Send an e-mail',
+    brandPublic: 'The request form lives on GitHub and is public: share only what you are comfortable sharing.',
+    brandLicense: 'Want to include the characters in a kit, a template or a product you sell? Ask for a commercial license through the same form.',
+    brandCaption: 'The same character in three brands’ colors. Yours can be brand new.',
+    footerBrand: 'For companies',
     footer: 'Avatar AI · Free for personal and commercial projects',
     footerMade: 'Made with React and SVG'
   },
@@ -307,6 +322,21 @@ const es: Strings = {
       ['Todo el elenco', 'Importa desde avatar-ai y elige cualquier personaje por su id, como character="teal".']
     ],
     waysCta: 'Elegir un personaje',
+    brandEyebrow: 'Para empresas',
+    brandTitle: 'Un personaje hecho para tu marca',
+    brandLead:
+      'Tu propia mascota, con personalidad propia: dibujada con tus colores y tu estilo, saluda a tus usuarios, piensa mientras tu IA responde y reacciona como lo haría tu marca.',
+    brandPoints: [
+      ['Diseñado para ti', 'Un personaje nuevo que nace de tu marca: sus colores, sus formas y su actitud.'],
+      ['Con personalidad propia', 'Hábitos, un movimiento estrella y reacciones con el tono de tu marca.'],
+      ['Listo para usar', 'Se entrega para tu app o tu sitio web, con el mismo motor y licencia comercial.']
+    ],
+    brandCta: 'Pedir mi personaje',
+    brandEmail: 'Escribir un correo',
+    brandPublic: 'El formulario de solicitud está en GitHub y es público: comparte solo lo que quieras compartir.',
+    brandLicense: '¿Quieres incluir los personajes en un kit, una plantilla o un producto que vendes? Pide una licencia comercial con el mismo formulario.',
+    brandCaption: 'El mismo personaje con los colores de tres marcas. El tuyo puede ser completamente nuevo.',
+    footerBrand: 'Para empresas',
     footer: 'Avatar AI · Gratis para proyectos personales y comerciales',
     footerMade: 'Hecho con React y SVG'
   },

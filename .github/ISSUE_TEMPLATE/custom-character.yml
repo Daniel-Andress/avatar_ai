@@ -1,0 +1,57 @@
+name: Custom character · Personaje a la medida
+description: A character designed for your brand, or a commercial license. · Un personaje diseñado para tu marca, o una licencia comercial.
+title: "[Custom character] "
+labels: ["custom character"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest! Tell me what you have in mind and I will answer here.
+        ¡Gracias por tu interés! Cuéntame qué tienes en mente y te respondo por aquí.
+
+        **This request is public.** Share only what you are comfortable sharing: the details can move to a private channel later.
+        **Esta solicitud es pública.** Comparte solo lo que quieras: los detalles pueden pasar después a un canal privado.
+  - type: input
+    id: who
+    attributes:
+      label: Company or project · Empresa o proyecto
+      placeholder: "Acme, or your app's name · Acme, o el nombre de tu app"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you need? · ¿Qué necesitas?
+      options:
+        - A new character for my brand · Un personaje nuevo para mi marca
+        - One of the characters, adapted to my brand · Uno de los personajes, adaptado a mi marca
+        - A commercial license (kit, template, product) · Una licencia comercial (kit, plantilla, producto)
+        - Something else · Otra cosa
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it be like? · ¿Cómo te lo imaginas?
+      description: Personality, style, colors, a reference or two. · Personalidad, estilo, colores, alguna referencia.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where will it live? · ¿Dónde va a vivir?
+      placeholder: "A chat widget, a web app, a landing page… · Un widget de chat, una app web, una página…"
+  - type: dropdown
+    id: when
+    attributes:
+      label: Timeline · Plazo
+      options:
+        - No rush · Sin afán
+        - Within a month · En un mes
+        - Within two weeks · En dos semanas
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Contact · Contacto
+      options:
+        - label: I would rather continue in private (I will tell you how to reach me). · Prefiero seguir en privado (te diré cómo contactarme).

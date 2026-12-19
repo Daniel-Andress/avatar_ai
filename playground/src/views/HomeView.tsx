@@ -1,16 +1,24 @@
+import { useRef } from 'react'
 import { AVATARS, Avatar, getAvatar, type AvatarDefinition } from '../../../src'
 import { CodeBlock } from '../components/CodePanel'
 import { StaticAvatar } from '../components/StaticAvatar'
 import { GROUPS } from '../catalog'
 import { useI18n } from '../i18n'
 import type { Route } from '../router'
-import { SITE } from '../site'
+import { CUSTOM_REQUEST_URL, SITE } from '../site'
 
 /** Who greets visitors on the stage: one or two of each family. */
 const HERO_CAST = ['green', 'pearl', 'teal', 'red', 'cyan', 'fuchsia']
 
 /** A character for each feature, as its little illustration. */
 const FEATURE_CAST = ['green', 'cyan', 'obsidian', 'blue', 'coral', 'mint']
+
+/** Bit in three made-up brands' colors: what "your colors" means, at a glance. */
+const BRAND_LOOKS: Record<string, string>[] = [
+  { light: '#5eead4', base: '#0d9488', shade: '#115e59', hair: '#134e4a', visor: '#042f2e', led: '#ccfbf1', accent: '#2dd4bf' },
+  { light: '#fdba74', base: '#ea580c', shade: '#9a3412', hair: '#7c2d12', visor: '#1c0a03', led: '#ffedd5', accent: '#fbbf24' },
+  { light: '#c4b5fd', base: '#7c3aed', shade: '#5b21b6', hair: '#4c1d95', visor: '#160b2e', led: '#ede9fe', accent: '#f472b6' }
+]
 
 const pick = (ids: readonly string[]) => ids.map((id) => getAvatar(id)).filter((avatar): avatar is AvatarDefinition => !!avatar)
 
@@ -25,6 +33,8 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
   const i18n = useI18n()
   const { t } = i18n
   const h = t.home
+  const brandSection = useRef<HTMLElement>(null)
+  const brandModel = getAvatar('blue')
 
   return (
     <div className="pg-home">
@@ -149,9 +159,69 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
         </div>
       </section>
 
+      {CUSTOM_REQUEST_URL && (
+        <section ref={brandSection} className="pg-card pg-home-brand" aria-labelledby="pg-home-brand-title">
+          <div className="pg-home-brand-text">
+            <span className="pg-home-eyebrow">{h.brandEyebrow}</span>
+            <h2 id="pg-home-brand-title">{h.brandTitle}</h2>
+            <p className="pg-home-brand-lead">{h.brandLead}</p>
+            <ul className="pg-home-brand-points">
+              {h.brandPoints.map(([title, text]) => (
+                <li key={title}>
+                  <span className="pg-home-brand-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12">
+                      <path d="M2.5 6.2 L5 8.6 L9.6 3.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>{title}</strong>
+                    <span>{text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="pg-home-brand-ctas">
+              <a className="pg-button pg-button-primary pg-button-lg" href={CUSTOM_REQUEST_URL} target="_blank" rel="noreferrer">
+                {h.brandCta} ↗
+              </a>
+              {SITE.contactEmail && (
+                <a className="pg-button pg-button-lg" href={`mailto:${SITE.contactEmail}`}>
+                  {h.brandEmail}
+                </a>
+              )}
+            </div>
+            <p className="pg-home-brand-note">{h.brandPublic}</p>
+            <p className="pg-home-brand-note">{h.brandLicense}</p>
+          </div>
+
+          {brandModel && (
+            <div className="pg-home-brand-stage">
+              <div className="pg-home-brand-row">
+                {BRAND_LOOKS.map((look) => (
+                  <div key={look.base} className="pg-home-brand-actor">
+                    <Avatar character={brandModel} size={80} palette={look} />
+                    <span className="pg-home-brand-swatches" aria-hidden="true">
+                      {[look.light, look.base, look.accent].map((color) => (
+                        <i key={color} style={{ background: color }} />
+                      ))}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="pg-home-brand-caption">{h.brandCaption}</p>
+            </div>
+          )}
+        </section>
+      )}
+
       <footer className="pg-home-footer">
         <span>{h.footer}</span>
         <span className="pg-muted">{h.footerMade}</span>
+        {CUSTOM_REQUEST_URL && (
+          <button type="button" className="pg-home-footer-link" onClick={() => brandSection.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+            {h.footerBrand}
+          </button>
+        )}
         {SITE.repoUrl && (
           <a href={SITE.repoUrl} target="_blank" rel="noreferrer">
             GitHub

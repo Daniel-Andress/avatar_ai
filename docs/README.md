@@ -1,5 +1,9 @@
 # Avatar AI — guía en español
 
+[![npm](https://img.shields.io/npm/v/avatar-ai?label=npm&color=4f46e5)](https://www.npmjs.com/package/avatar-ai) [![Website](https://img.shields.io/badge/website-try%20it-4f46e5)](https://daniel-andress.github.io/avatar_ai/) [![License](https://img.shields.io/badge/license-MIT%20engine%20%2B%20free%20characters-555)](../LICENSE)
+
+<a href="https://daniel-andress.github.io/avatar_ai/"><img src="media/hero.gif" alt="Ocho personajes de Avatar AI en un escenario oscuro: un cursor le da un toque al caballero, acaricia al orbe verde y pasa rápido junto a la nube, mientras el robot piensa y luego responde" width="960"></a>
+
 Personajes SVG con vida propia para asistentes de IA y chats. Cada uno tiene su personalidad: estado de ánimo, hábitos, forma de moverse y reacciones al cursor. Se agrega con una línea y basta con avisarle cuándo tu asistente piensa o habla.
 
 ```tsx
@@ -75,13 +79,14 @@ npm run typecheck    # TypeScript
 npm run build:lib    # el paquete de npm, en dist/
 npm run build:site   # la página, en site/ (lo que publica GitHub Pages)
 npm run build:demo   # la página en un solo archivo sin conexión, demo/index.html (sin descargas)
+npm run media        # vuelve a grabar docs/media/hero.gif y playground/public/social.png (necesita Chrome o Edge, y ffmpeg)
 ```
 
 ## Publicar
 
 1. **La página**: cada push a `main` corre las pruebas y publica la página en GitHub Pages (`.github/workflows/pages.yml`; en el repositorio, *Settings → Pages → Source: GitHub Actions*).
 2. **Los enlaces**: `playground/src/site.ts` tiene la dirección del repositorio y de la página. Un fork las cambia ahí; mientras una esté vacía, sus enlaces no aparecen.
-3. **El paquete**: `npm login` y luego `npm publish`. Antes de publicar se corren las pruebas y se arma `dist/` solos; `npm pack --dry-run` muestra exactamente qué se sube.
+3. **El paquete**: `npm login` y luego `npm publish --tag latest` (mientras la versión sea beta, npm pide una etiqueta; `latest` es la que instala `npm install avatar-ai`). Antes de publicar se corren las pruebas y se arma `dist/` solos; `npm pack --dry-run` muestra exactamente qué se sube.
 
 ## Licencia
 
@@ -90,4 +95,10 @@ En dos partes (detalle en [LICENSE](../LICENSE)):
 - **El motor** (`src/core`, `src/react` y el resto del código) es **MIT**.
 - **Los personajes** (`src/avatars`) son **gratis para cualquier proyecto, personal o comercial**, y puedes cambiarlos a tu gusto. Lo que no se puede es vender ni redistribuir los personajes en sí, solos o como paquete, kit o librería de avatares.
 
-Para cualquier otra cosa, como un personaje a la medida de tu marca, [abre un issue](https://github.com/Daniel-Andress/avatar_ai/issues).
+Para una licencia comercial, mira la sección siguiente.
+
+## Un personaje para tu marca
+
+¿Quieres una mascota propia? Diseño personajes nuevos con tus colores y tu estilo, con una personalidad a la medida: hábitos, un movimiento estrella y reacciones con el tono de tu marca. Se entregan con este mismo motor y con licencia comercial. **[Pide el tuyo](https://github.com/Daniel-Andress/avatar_ai/issues/new?template=custom-character.yml)**. El mismo formulario sirve para pedir licencias comerciales de kits, plantillas y productos.
+
+Errores e ideas: [abre un issue](https://github.com/Daniel-Andress/avatar_ai/issues/new/choose).

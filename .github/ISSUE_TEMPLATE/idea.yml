@@ -1,0 +1,14 @@
+name: Idea · Idea
+description: A new character, a habit, a reaction or a feature. · Un personaje nuevo, un hábito, una reacción o una función.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · Tu idea
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you use it for? · ¿Para qué lo usarías?

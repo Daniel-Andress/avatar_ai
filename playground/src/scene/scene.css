@@ -1,0 +1,201 @@
+/* Media scenes: flat colours, so the GIF palette stays clean (no gradients to band). */
+:root {
+  color-scheme: dark;
+  --sc-bg: #0d1015;
+  --sc-dot: rgba(232, 234, 238, 0.08);
+  --sc-text: #e8eaee;
+  --sc-text-2: #a7aeb9;
+  --sc-text-3: #7c8592;
+  --sc-accent: #7c83f7;
+  --sc-accent-soft: #1f2340;
+  --sc-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sc-mono: ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--sc-bg);
+  color: var(--sc-text);
+  font-family: var(--sc-font);
+  overflow: hidden;
+}
+
+/* ---------- README animation ---------- */
+
+.sc-hero {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--sc-bg);
+  background-image: radial-gradient(var(--sc-dot) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+  cursor: none;
+}
+
+.sc-hero-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sc-hero-actor {
+  display: grid;
+  place-items: end center;
+}
+
+.sc-hero-name,
+.sc-hero-status {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sc-hero-name {
+  color: var(--sc-text-3);
+}
+
+.sc-hero-status {
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--sc-accent);
+  background: var(--sc-accent-soft);
+}
+
+.sc-hero-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sc-accent);
+  animation: sc-pulse 0.9s steps(2, jump-none) infinite alternate;
+}
+
+@keyframes sc-pulse {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sc-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sc-cursor svg {
+  display: block;
+  margin: -2px 0 0 -2px;
+}
+
+.sc-click {
+  position: absolute;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid var(--sc-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sc-click 0.5s ease-out forwards;
+}
+
+@keyframes sc-click {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- Link preview ---------- */
+
+.sc-social {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  align-items: center;
+  gap: 40px;
+  padding: 0 72px 0 88px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--sc-bg);
+}
+
+.sc-social-text h1 {
+  margin: 26px 0 22px;
+  font-size: 66px;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.sc-social-text p {
+  margin: 0;
+  max-width: 560px;
+  color: var(--sc-text-2);
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.sc-social-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.sc-social-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 40px;
+  color: var(--sc-text-3);
+  font-size: 20px;
+}
+
+.sc-social-foot code {
+  padding: 10px 16px;
+  border: 1px solid #2a303a;
+  border-radius: 10px;
+  background: #151920;
+  color: var(--sc-text);
+  font-family: var(--sc-mono);
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.sc-social-stage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 10px;
+  padding: 34px 26px;
+  border: 1px solid #232830;
+  border-radius: 22px;
+  background-color: #11151b;
+  background-image: radial-gradient(var(--sc-dot) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+.sc-social-actor {
+  display: grid;
+  place-items: center;
+  height: 140px;
+}
