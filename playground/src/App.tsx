@@ -6,10 +6,11 @@ import { SITE } from './site'
 import { useRoute, type View } from './router'
 import { ChatView } from './views/ChatView'
 import { GalleryView } from './views/GalleryView'
+import { GuideView } from './views/GuideView'
 import { HomeView } from './views/HomeView'
 import { PlaygroundView } from './views/PlaygroundView'
 
-const NAV: View[] = ['home', 'playground', 'gallery', 'chat']
+const NAV: View[] = ['home', 'playground', 'gallery', 'chat', 'guide']
 
 type Theme = 'light' | 'dark'
 
@@ -84,7 +85,8 @@ export function App() {
       <main className="pg-main">
         {route.view === 'home' && <HomeView onNavigate={navigate} />}
         {route.view === 'gallery' && <GalleryView onOpen={(id) => navigate({ view: 'playground', character: id })} />}
-        {route.view === 'chat' && <ChatView />}
+        {route.view === 'chat' && <ChatView onNavigate={navigate} />}
+        {route.view === 'guide' && <GuideView onNavigate={navigate} />}
         {route.view === 'playground' && (
           <PlaygroundView avatar={character} onSelect={(id) => navigate({ view: 'playground', character: id })} />
         )}

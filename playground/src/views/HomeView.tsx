@@ -138,6 +138,11 @@ export function HomeView({ onNavigate }: { onNavigate: (route: Route) => void })
             </li>
           ))}
         </ol>
+        <div className="pg-home-ways-cta">
+          <button type="button" className="pg-button pg-button-lg" onClick={() => onNavigate({ view: 'guide' })}>
+            {h.guideCta} →
+          </button>
+        </div>
       </section>
 
       <section className="pg-home-section">

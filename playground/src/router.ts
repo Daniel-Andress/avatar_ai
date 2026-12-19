@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 
-export type View = 'home' | 'playground' | 'gallery' | 'chat'
+export type View = 'home' | 'playground' | 'gallery' | 'chat' | 'guide'
 
 export interface Route {
   view: View
   character?: string
 }
 
-const VIEWS: View[] = ['home', 'playground', 'gallery', 'chat']
+const VIEWS: View[] = ['home', 'playground', 'gallery', 'chat', 'guide']
 
 /** `#/` (or no hash) is the home page; an old or unknown view opens the studio. */
 function parse(hash: string): Route {

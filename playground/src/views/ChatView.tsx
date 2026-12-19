@@ -4,6 +4,7 @@ import { CodePanel } from '../components/CodePanel'
 import { StaticAvatar } from '../components/StaticAvatar'
 import { findCharacter } from '../catalog'
 import { useI18n } from '../i18n'
+import type { Route } from '../router'
 
 type Phase = 'idle' | 'thinking' | 'speaking'
 
@@ -27,7 +28,7 @@ export function AssistantHeader({ status }) {
 }`
 
 /** The characters where they belong: next to an assistant that thinks and answers. */
-export function ChatView() {
+export function ChatView({ onNavigate }: { onNavigate: (route: Route) => void }) {
   const i18n = useI18n()
   const { t } = i18n
   const c = t.chat
@@ -172,6 +173,9 @@ export function ChatView() {
                 </li>
               ))}
             </ol>
+            <button type="button" className="pg-link-button" onClick={() => onNavigate({ view: 'guide' })}>
+              {c.guideLink} →
+            </button>
           </section>
           <section className="pg-card pg-code-card">
             <CodePanel tabs={[{ id: 'wiring', label: t.playground.tabs.component, code: WIRING }]} />

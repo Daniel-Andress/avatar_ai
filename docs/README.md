@@ -12,7 +12,7 @@ Personajes SVG con vida propia para asistentes de IA y chats. Cada uno tiene su 
 
 La referencia completa (todas las props, la API y cómo escribir una personalidad) está en el [README en inglés](../README.md).
 
-La página está en [daniel-andress.github.io/avatar_ai](https://daniel-andress.github.io/avatar_ai/): inicio, estudio (pruebas cada personaje, cambias sus ajustes y copias el código o lo descargas), galería y un chat de prueba. Está en español por defecto y tiene un botón ES/EN en la barra superior. En tu equipo, `npm run dev` abre la misma página y `npm run build:demo` la arma en un solo archivo que funciona sin conexión (`demo/index.html`).
+La página está en [daniel-andress.github.io/avatar_ai](https://daniel-andress.github.io/avatar_ai/): inicio, estudio (pruebas cada personaje, cambias sus ajustes y copias el código o lo descargas), galería, un chat de prueba y una [guía paso a paso](https://daniel-andress.github.io/avatar_ai/#/guide) (instalarlo, conectarlo a tu chat, personalizarlo, frameworks y problemas frecuentes). Está en español por defecto y tiene un botón ES/EN en la barra superior. En tu equipo, `npm run dev` abre la misma página y `npm run build:demo` la arma en un solo archivo que funciona sin conexión (`demo/index.html`).
 
 ## Instalar
 

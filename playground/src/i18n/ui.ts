@@ -2,7 +2,7 @@
 export type Lang = 'es' | 'en'
 
 const en = {
-  nav: { home: 'Home', playground: 'Playground', gallery: 'Gallery', chat: 'In context', views: 'Views', repo: 'GitHub repository' },
+  nav: { home: 'Home', playground: 'Playground', gallery: 'Gallery', chat: 'In context', guide: 'Guide', views: 'Views', repo: 'GitHub repository' },
   theme: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme', light: 'Light theme', dark: 'Dark theme' },
   language: { switchTo: 'Cambiar a español', short: 'ES' },
   styles: { minimalist: 'Minimalist', expressive: 'Expressive', retro: 'Retro' },
@@ -75,6 +75,7 @@ const en = {
     send: 'Send',
     wiredTitle: 'How it is wired',
     wiredText: 'Your app already knows when the model is thinking and when it is streaming. Pass those two flags; the character does the rest.',
+    guideLink: 'How to connect it, step by step',
     steps: [
       ['Thinking', 'working', 'it concentrates, with its own working animation.'],
       ['Streaming', 'speaking', 'it talks and skips its habits.'],
@@ -141,6 +142,7 @@ const en = {
       ['The whole cast', 'Import from avatar-ai and pick any character by its id, such as character="teal".']
     ] as [title: string, text: string][],
     waysCta: 'Choose a character',
+    guideCta: 'Read the step-by-step guide',
     brandEyebrow: 'For companies',
     brandTitle: 'A character made for your brand',
     brandLead:
@@ -158,6 +160,107 @@ const en = {
     footerBrand: 'For companies',
     footer: 'Avatar AI · Free for personal and commercial projects',
     footerMade: 'Made with React and SVG'
+  },
+  guide: {
+    title: 'Guide',
+    lead: 'From zero to a character in your chat, step by step. Every block of code copies with one click.',
+    summary: 'In short',
+    summaryNote: 'npm install avatar-ai',
+    toc: 'On this page',
+    sections: {
+      install: 'Install it',
+      choose: 'Pick a character',
+      connect: 'Connect it to your chat',
+      customize: 'Make it yours',
+      react: 'React to your app',
+      frameworks: 'Frameworks',
+      problems: 'Common problems'
+    },
+    install: {
+      text: 'One package brings the engine and all sixteen characters. Use the package manager you already have.',
+      requires: 'It needs React 18 or newer and a bundler that handles .css imports: Vite, Next.js and Parcel do it out of the box. TypeScript types are included.'
+    },
+    choose: {
+      text: 'Import the core and only the characters you use: each one has its own entry point, so the others never reach your app. Or import the whole cast and pick characters by their id.',
+      pick: 'Character',
+      lean: 'Only this character',
+      leanSize: 'About 15 KB gzipped with the engine.',
+      all: 'The whole cast',
+      allSize: 'About 61 KB gzipped, all sixteen.',
+      studio: 'Try it in the studio'
+    },
+    connect: {
+      text: 'Your app already knows two moments: while it waits for the model, and while the answer arrives. Pass them as two props. When both are off, the character goes back to its own life.',
+      states: [
+        ['waiting', 'Waiting for the answer', 'working', 'it concentrates, with its own working animation.'],
+        ['streaming', 'The answer is arriving', 'speaking', 'it wakes up, talks and pauses its habits.'],
+        ['idle', 'Nothing going on', null, 'its habits, its moods and, if you ignore it, a nap.']
+      ] as [id: 'waiting' | 'streaming' | 'idle', label: string, prop: string | null, what: string][],
+      demo: 'Try the three moments',
+      moments: { waiting: 'Thinking', streaming: 'Answering', idle: 'Idle' },
+      aiSdk: 'Vercel AI SDK',
+      own: 'Your own streaming',
+      noStream: 'Without streaming',
+      reasoning: 'With streamText, pass sendReasoning: false to toUIMessageStreamResponse(). Otherwise the model’s reasoning counts as the first piece of the answer, and the character starts talking while the model is still thinking.',
+      example: 'A complete example: a Next.js chat with Claude that also runs in demo mode, without an API key.',
+      exampleLink: 'See it on GitHub',
+      notes: {
+        waiting: 'waiting for the model',
+        firstPiece: 'the first piece has arrived',
+        done: 'finished, or it failed',
+        showing: 'a moment of talking while the answer appears',
+        rest: 'your messages and the input box',
+        status: "status: 'submitted' while it waits, 'streaming' while the answer arrives"
+      }
+    },
+    customize: {
+      text: 'Everything is a prop. The studio shows every setting live and writes the code for you.',
+      props: [
+        ['size', 'Size in pixels. It is vector, so any size works.'],
+        ['speed', 'Playback speed, from 0.2 to 4.'],
+        ['energy', '"calm", "normal" or "lively": how restless it is.'],
+        ['palette', 'Colors by key. Each character lists its keys in its palette.'],
+        ['roam', 'Room to walk. Off by default, so it never breaks a layout.'],
+        ['autonomous', 'Its own habits. Blinking and gaze keep working when off.'],
+        ['allowSleep', 'Whether it may fall asleep when ignored.'],
+        ['interactive', 'Reactions to hover, pokes, petting and gusts.'],
+        ['trackPointer', 'Eyes that follow the pointer.'],
+        ['label', 'Accessible name. Its own name by default.']
+      ] as [prop: string, what: string][],
+      personalityTitle: 'Change how it behaves',
+      personalityText: 'A personality is a plain object. Start from the character’s own and change what you need: here, Lima gets sleepy sooner.',
+      personalityNote: 'sleepier: drowsy after 20 s, asleep after 40 s',
+      readme: 'How to write a personality from scratch',
+      studio: 'Open the studio'
+    },
+    react: {
+      text: 'Through a ref, your code can make it react at the right moment: when an answer is ready, when something fails, when the chat opens.',
+      list: 'Reactions: blink, wink, look-left, look-center, look-right, look-down, greet, alert, think, celebrate, sleep, wake and signature (its signature move).',
+      notes: {
+        ready: 'the answer is ready',
+        failed: 'something failed',
+        opened: 'the chat opened',
+        log: 'everything it does, for your logs or analytics'
+      }
+    },
+    frameworks: {
+      next: 'In the App Router, use it inside a client component, and let Next bundle the package’s CSS.',
+      vite: 'It works as it is. Only with server rendering, let Vite bundle the package.',
+      other: 'Parcel works as it is. With plain webpack, add CSS loaders. There is no build for a script tag yet.',
+      notes: { client: 'it uses hooks, so it runs on the client', ssrOnly: 'only if you use server rendering' }
+    },
+    problems: [
+      ['It shows up without styles, or the build fails on a .css file', 'Your bundler is not handling the CSS inside the package. Next.js: transpilePackages: [\'avatar-ai\']. Vite with server rendering: ssr.noExternal: [\'avatar-ai\']. Webpack: add css-loader and style-loader.'],
+      ['It falls asleep in my chat', 'That is part of its personality. It wakes up with working or speaking, or when the pointer comes close. To keep it awake, pass allowSleep={false}.'],
+      ['It moves too much for my interface', 'Use energy="calm" or a lower speed. autonomous={false} stops its habits and keeps blinking and gaze. Without roam it never leaves its box.'],
+      ['I want many of them on one page', 'Go ahead: they share one pointer listener, and each one pauses while it is off screen or the tab is in the background.'],
+      ['Accessibility', 'Each character is role="img" with a label (the label prop). It follows prefers-reduced-motion, or you can set reducedMotion yourself.'],
+      ['Can I use it without React?', 'Not yet. The engine (AvatarEngine) has no React in it, so other versions are possible: if you need Vue, Svelte or plain JavaScript, ask for it in an issue.']
+    ] as [question: string, answer: string][],
+    nextTitle: 'What next',
+    nextStudio: 'Try every setting in the studio',
+    nextIssue: 'Something not working? Open an issue',
+    nextBrand: 'A character for your brand'
   },
   use: {
     title: (name: string) => `Use ${name}`,
@@ -183,7 +286,7 @@ const en = {
 export type Strings = typeof en
 
 const es: Strings = {
-  nav: { home: 'Inicio', playground: 'Estudio', gallery: 'Galería', chat: 'En contexto', views: 'Vistas', repo: 'Repositorio en GitHub' },
+  nav: { home: 'Inicio', playground: 'Estudio', gallery: 'Galería', chat: 'En contexto', guide: 'Guía', views: 'Vistas', repo: 'Repositorio en GitHub' },
   theme: { toLight: 'Cambiar a tema claro', toDark: 'Cambiar a tema oscuro', light: 'Tema claro', dark: 'Tema oscuro' },
   language: { switchTo: 'Switch to English', short: 'EN' },
   styles: { minimalist: 'Minimalistas', expressive: 'Expresivos', retro: 'Retro' },
@@ -256,6 +359,7 @@ const es: Strings = {
     send: 'Enviar',
     wiredTitle: 'Cómo se conecta',
     wiredText: 'Tu app ya sabe cuándo el modelo está pensando y cuándo está escribiendo. Pasa esas dos banderas; el personaje hace el resto.',
+    guideLink: 'Cómo conectarlo, paso a paso',
     steps: [
       ['Pensando', 'working', 'se concentra, con su propia animación de trabajo.'],
       ['Escribiendo', 'speaking', 'habla y deja de lado sus hábitos.'],
@@ -322,6 +426,7 @@ const es: Strings = {
       ['Todo el elenco', 'Importa desde avatar-ai y elige cualquier personaje por su id, como character="teal".']
     ],
     waysCta: 'Elegir un personaje',
+    guideCta: 'Leer la guía paso a paso',
     brandEyebrow: 'Para empresas',
     brandTitle: 'Un personaje hecho para tu marca',
     brandLead:
@@ -339,6 +444,107 @@ const es: Strings = {
     footerBrand: 'Para empresas',
     footer: 'Avatar AI · Gratis para proyectos personales y comerciales',
     footerMade: 'Hecho con React y SVG'
+  },
+  guide: {
+    title: 'Guía',
+    lead: 'De cero a un personaje en tu chat, paso a paso. Cada bloque de código se copia con un clic.',
+    summary: 'En resumen',
+    summaryNote: 'npm install avatar-ai',
+    toc: 'En esta página',
+    sections: {
+      install: 'Instálalo',
+      choose: 'Elige un personaje',
+      connect: 'Conéctalo a tu chat',
+      customize: 'Hazlo tuyo',
+      react: 'Que reaccione a tu app',
+      frameworks: 'Frameworks',
+      problems: 'Problemas frecuentes'
+    },
+    install: {
+      text: 'Un solo paquete trae el motor y los dieciséis personajes. Usa el gestor de paquetes que ya tienes.',
+      requires: 'Necesita React 18 o más reciente y un empaquetador que maneje los imports de .css: Vite, Next.js y Parcel lo hacen sin configurar nada. Trae los tipos de TypeScript.'
+    },
+    choose: {
+      text: 'Importa el núcleo y solo los personajes que uses: cada uno tiene su propia entrada, así los demás nunca llegan a tu app. O importa todo el elenco y elige personajes por su id.',
+      pick: 'Personaje',
+      lean: 'Solo este personaje',
+      leanSize: 'Unos 15 KB comprimidos, con el motor.',
+      all: 'Todo el elenco',
+      allSize: 'Unos 61 KB comprimidos, los dieciséis.',
+      studio: 'Probarlo en el estudio'
+    },
+    connect: {
+      text: 'Tu app ya conoce dos momentos: mientras espera al modelo y mientras llega la respuesta. Pásalos como dos props. Cuando los dos están apagados, el personaje vuelve a su propia vida.',
+      states: [
+        ['waiting', 'Esperando la respuesta', 'working', 'se concentra, con su propia animación de trabajo.'],
+        ['streaming', 'Llega la respuesta', 'speaking', 'se despierta, habla y deja de lado sus hábitos.'],
+        ['idle', 'No pasa nada', null, 'sus hábitos, sus estados de ánimo y, si lo ignoras, una siesta.']
+      ],
+      demo: 'Prueba los tres momentos',
+      moments: { waiting: 'Pensando', streaming: 'Respondiendo', idle: 'En reposo' },
+      aiSdk: 'AI SDK de Vercel',
+      own: 'Tu propio streaming',
+      noStream: 'Sin streaming',
+      reasoning: 'Con streamText, pasa sendReasoning: false a toUIMessageStreamResponse(). Si no, el razonamiento del modelo cuenta como el primer trozo de la respuesta y el personaje empieza a hablar mientras el modelo todavía piensa.',
+      example: 'Un ejemplo completo: un chat con Claude en Next.js que también funciona en modo demo, sin clave de API.',
+      exampleLink: 'Verlo en GitHub',
+      notes: {
+        waiting: 'esperando al modelo',
+        firstPiece: 'llegó el primer trozo',
+        done: 'terminó, o falló',
+        showing: 'un momento hablando mientras aparece la respuesta',
+        rest: 'tus mensajes y la caja de texto',
+        status: "status: 'submitted' mientras espera, 'streaming' mientras llega la respuesta"
+      }
+    },
+    customize: {
+      text: 'Todo es una prop. El estudio muestra cada ajuste en vivo y te escribe el código.',
+      props: [
+        ['size', 'Tamaño en píxeles. Es vectorial, así que cualquier tamaño sirve.'],
+        ['speed', 'Velocidad, de 0.2 a 4.'],
+        ['energy', '"calm", "normal" o "lively": qué tan inquieto es.'],
+        ['palette', 'Colores por clave. Cada personaje publica sus claves en su palette.'],
+        ['roam', 'Espacio para pasear. Apagado por defecto, así nunca descuadra el diseño.'],
+        ['autonomous', 'Sus propios hábitos. Parpadear y mirar siguen funcionando si lo apagas.'],
+        ['allowSleep', 'Si puede dormirse cuando lo ignoras.'],
+        ['interactive', 'Reacciones al pasar el cursor, a los toques, las caricias y las ráfagas.'],
+        ['trackPointer', 'Ojos que siguen el puntero.'],
+        ['label', 'Nombre accesible. Por defecto, su propio nombre.']
+      ],
+      personalityTitle: 'Cambia cómo se comporta',
+      personalityText: 'Una personalidad es un objeto simple. Parte de la del personaje y cambia lo que necesites: aquí, Lima se adormece antes.',
+      personalityNote: 'más dormilón: con sueño a los 20 s, dormido a los 40 s',
+      readme: 'Cómo escribir una personalidad desde cero',
+      studio: 'Abrir el estudio'
+    },
+    react: {
+      text: 'Con una ref, tu código puede hacerlo reaccionar en el momento justo: cuando una respuesta está lista, cuando algo falla, cuando se abre el chat.',
+      list: 'Reacciones: blink, wink, look-left, look-center, look-right, look-down, greet, alert, think, celebrate, sleep, wake y signature (su movimiento estrella).',
+      notes: {
+        ready: 'la respuesta está lista',
+        failed: 'algo falló',
+        opened: 'se abrió el chat',
+        log: 'todo lo que hace, para tus registros o tu analítica'
+      }
+    },
+    frameworks: {
+      next: 'En el App Router, úsalo dentro de un componente de cliente y deja que Next empaquete el CSS del paquete.',
+      vite: 'Funciona tal cual. Solo si renderizas en el servidor, deja que Vite empaquete el paquete.',
+      other: 'Parcel funciona tal cual. Con webpack sin más, agrega los loaders de CSS. Todavía no hay una versión para una etiqueta script.',
+      notes: { client: 'usa hooks, así que corre en el cliente', ssrOnly: 'solo si renderizas en el servidor' }
+    },
+    problems: [
+      ['Aparece sin estilos, o la compilación falla con un .css', 'Tu empaquetador no está procesando el CSS del paquete. Next.js: transpilePackages: [\'avatar-ai\']. Vite con renderizado en el servidor: ssr.noExternal: [\'avatar-ai\']. Webpack: agrega css-loader y style-loader.'],
+      ['Se duerme en mi chat', 'Es parte de su personalidad. Se despierta con working o speaking, o cuando el puntero se acerca. Para que no se duerma, pasa allowSleep={false}.'],
+      ['Se mueve demasiado para mi interfaz', 'Usa energy="calm" o una velocidad menor. autonomous={false} detiene sus hábitos y conserva el parpadeo y la mirada. Sin roam nunca sale de su caja.'],
+      ['Quiero muchos en la misma página', 'Adelante: comparten un solo detector del puntero, y cada uno se pausa mientras está fuera de pantalla o la pestaña está en segundo plano.'],
+      ['Accesibilidad', 'Cada personaje es role="img" con una etiqueta (la prop label). Sigue prefers-reduced-motion, o puedes fijar reducedMotion tú mismo.'],
+      ['¿Puedo usarlo sin React?', 'Todavía no. El motor (AvatarEngine) no depende de React, así que otras versiones son posibles: si necesitas Vue, Svelte o JavaScript sin framework, pídelo en un issue.']
+    ],
+    nextTitle: 'Y ahora',
+    nextStudio: 'Probar cada ajuste en el estudio',
+    nextIssue: '¿Algo no funciona? Abre un issue',
+    nextBrand: 'Un personaje para tu marca'
   },
   use: {
     title: (name: string) => `Usar a ${name}`,

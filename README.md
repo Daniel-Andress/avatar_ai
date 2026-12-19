@@ -18,7 +18,7 @@ Living SVG characters for AI assistants and chat UIs. Each one has its own perso
 - **Lightweight.** Pure SVG and CSS, no runtime dependencies besides React. One shared pointer listener per page, and it pauses while off screen or in a background tab.
 - **Accessible.** `role="img"` with a label, and it respects `prefers-reduced-motion`.
 
-**Try it:** [daniel-andress.github.io/avatar_ai](https://daniel-andress.github.io/avatar_ai/) has a home page, the studio (try every character, change its settings and copy the code or download it), the gallery and a mock chat. It is in Spanish by default, with an ES/EN switch in the top bar. Locally, `npm run dev` opens the same site, and `npm run build:demo` builds it as a single file that works offline (`demo/index.html`).
+**Try it:** [daniel-andress.github.io/avatar_ai](https://daniel-andress.github.io/avatar_ai/) has a home page, the studio (try every character, change its settings and copy the code or download it), the gallery, a mock chat and a [step-by-step guide](https://daniel-andress.github.io/avatar_ai/#/guide) (install, connect it to your chat, customize it, frameworks and common problems). It is in Spanish by default, with an ES/EN switch in the top bar. Locally, `npm run dev` opens the same site, and `npm run build:demo` builds it as a single file that works offline (`demo/index.html`).
 
 ## The cast
 
