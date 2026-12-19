@@ -147,6 +147,20 @@ export function Lima() {
 
 `brain` also has `react`, `play`, `simulate`, `getMood` and the underlying `engine`.
 
+## Connect it to your chat
+
+With the [Vercel AI SDK](https://ai-sdk.dev), `useChat` already gives you both states:
+
+```tsx
+const { messages, sendMessage, status } = useChat()
+
+<Avatar character="green" working={status === 'submitted'} speaking={status === 'streaming'} />
+```
+
+`submitted` lasts until the first word arrives, so the character thinks while the model does; `streaming` lasts while the answer comes in. Any other chat works the same way: set `working` while you wait for the first token and `speaking` while tokens arrive.
+
+[`examples/ai-chat`](examples/ai-chat) is a complete Next.js chat with Claude built this way. Without credentials it runs in demo mode.
+
 ## How a character thinks
 
 Each character is an **engine** (`AvatarEngine`, framework-agnostic) driven by a **personality** (a plain object), and drawn by a **component** that only paints the current `face`.
@@ -237,6 +251,7 @@ src/
 playground/    the website (Vite): home, studio, gallery, chat; text in src/i18n/, downloads in src/download/
                scene.html: the scenes behind the README animation and the link preview (not in the build)
 scripts/       build-lib.mjs (the package build) and media.mjs (the README animation and link preview)
+examples/      usage snippets, and ai-chat/: a Next.js chat with Claude (its own package.json)
 docs/          the Spanish guide and the README media
 tests/         Vitest suites
 ```

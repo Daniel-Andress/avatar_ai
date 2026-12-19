@@ -1,0 +1,27 @@
+{
+  "name": "avatar-ai-example-ai-chat",
+  "private": true,
+  "description": "A Next.js chat with Claude where an Avatar AI character thinks while the answer is generated and speaks while it streams.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "^4.0.211",
+    "@anthropic-ai/sdk": "^1.23.0",
+    "ai": "^7.1.15",
+    "avatar-ai": "^3.0.0-beta.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

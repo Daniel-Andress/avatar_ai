@@ -69,6 +69,20 @@ Minimalistas: Lima, Noir, Mochi, Orbita, Drop y Eco. Retro: Rune, Kilo y Byte. L
 - **Personajes retro propios**: `PixelSprite` dibuja un sprite a partir de filas de texto (cada carácter es un píxel con su clase CSS, así los colores siguen saliendo de la paleta); `pixelEllipse` y `pixelText` ayudan con formas redondas y letreros. Con la clase `ag-retro`, los movimientos compartidos avanzan píxel a píxel.
 - **Textos en otro idioma**: la librería trae sus textos en inglés; cada evento de actividad tiene un `id` estable junto a su `label`, así tu app puede mostrar su propia traducción (el playground lo hace en `playground/src/i18n/`).
 
+## Conectarlo a tu chat
+
+Con el [AI SDK de Vercel](https://ai-sdk.dev), `useChat` ya te da los dos estados:
+
+```tsx
+const { messages, sendMessage, status } = useChat()
+
+<Avatar character="green" working={status === 'submitted'} speaking={status === 'streaming'} />
+```
+
+`submitted` dura hasta que llega la primera palabra, así el personaje piensa mientras piensa el modelo; `streaming` dura mientras llega la respuesta. Con cualquier otro chat es igual: `working` mientras esperas el primer token y `speaking` mientras llegan.
+
+[`examples/ai-chat`](../examples/ai-chat) es un chat completo con Claude en Next.js hecho así. Sin credenciales funciona en modo demo.
+
 ## Desarrollo
 
 ```bash
